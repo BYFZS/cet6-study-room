@@ -116,9 +116,26 @@ await phone.call(phone.events.online);
 await desktop.call(desktop.events.online);
 assert.equal(desktop.db.logs.filter(log=>log.word==='obstacle').length,3);
 assert.equal(desktop.db.logs.filter(log=>log.word==='avoid').length,4);
+// The phone finishes a word offline; a later first round on a stale desktop
+// is not allowed to undo that completion when the two histories converge.
+const offlineDay=Date.parse('2026-11-25T12:00:00+08:00');
+pass(phone,'finish-ahead',offlineDay);
+recordStage(desktop.db,'finish-ahead',1,true,false,offlineDay+30);
+await desktop.call(desktop.events.online);
+await phone.call(phone.events.online);
+await desktop.call(desktop.events.online);
+assert.equal(desktop.db.memories['finish-ahead'].stage,3);
+assert.equal(phone.db.memories['finish-ahead'].stage,3);
+assert.equal(desktop.db.logs.filter(log=>log.word==='finish-ahead').length,4);
+// A new failed check on the synced word is intentional, so it still wins.
+recordSpotCheck(desktop.db,'finish-ahead',false,false,offlineDay+45);
+await desktop.call(desktop.events.online);
+await phone.call(phone.events.online);
+assert.equal(phone.db.memories['finish-ahead'].stage,0);
+assert.equal(phone.db.logs.filter(log=>log.word==='finish-ahead').length,5);
 await phone.call(phone.sync.disconnect);
 assert.equal(phone.status.phase,'off');
-assert.equal(phone.db.logs.length,17);
+assert.equal(phone.db.logs.length,22);
 const cors=await worker.fetch(new Request('https://test/v1/state/'+ 'a'.repeat(32),{method:'OPTIONS',headers:{Origin:phone.origin}}),env);
 assert.equal(cors.headers.get('Access-Control-Allow-Origin'),phone.origin);
 console.log('PASS: encrypted pairing, single use, offline queue, compare-and-swap retry, both learning histories, safe update after active card and local-data retention');

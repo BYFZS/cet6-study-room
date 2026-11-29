@@ -36,13 +36,19 @@
 .heatFuture{padding-top:12px;color:#687a70}
 .heatCount{font-size:12px;font-weight:600}
 .heatCell[aria-pressed=true]{outline:2px solid #173e32;outline-offset:1px;position:relative}
-.heat0{background:#f0f3ee;color:#3f584a}
-.heat1{background:#e4efd8;color:#294d40}
-.heat2{background:#c5dfb4;color:#213e32}
-.heat3{background:#89b882;color:#162e24}
-.heat4{background:#317758;color:white}
-.heatLegend{display:flex;align-items:center;gap:5px;margin-top:14px;font-size:12px}
-.heatLegend span{padding:3px 6px;border-radius:4px}
+.analyticsHeat .heatCell,.analyticsHours .hourHeatCell,.heatLegend [class^="heat"] {
+  background:var(--heat-fill);color:var(--heat-ink,#182c32);
+}
+.heat0{--heat-fill:#f0f2f3;--heat-ink:#4a5960}
+.heat1{--heat-fill:#d3e8f6}
+.heat2{--heat-fill:#a8ddcf}
+.heat3{--heat-fill:#61c39f}
+.heat4{--heat-fill:#267d61;--heat-ink:#fff}
+.heat5{--heat-fill:#154c3d;--heat-ink:#fff}
+:is(.heatCell,.hourHeatCell,.heatLegend span).heat0{border:1px dashed #889ba2}
+.heatLegend{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:14px;font-size:12px}
+.heatLegend span{padding:3px 6px;border:1px solid transparent;border-radius:4px}
+.heatCell.heat5,.hourHeatCell.heat5,.heatLegend .heat5{font-weight:750}
 .analyticsHours{margin-top:16px}
 .analyticsHours h2{margin:0;font-size:19px}
 .hourHeatGrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:0;margin:14px 0 0;list-style:none}

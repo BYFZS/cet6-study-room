@@ -19,6 +19,32 @@ function choose(one, two) {
   return order >= 0 ? one : two;
 }
 
+function learningEvent(memory) {
+  return Math.max(memory.lastReviewed || 0, memory.confusedAt || 0);
+}
+
+function hasPassedCycle(memory) {
+  const day = memory.cycleDay;
+  return Boolean(day && (memory.lastPassDay === day ||
+    memory.passDays?.includes(day)));
+}
+
+function chooseMemory(one, two) {
+  if (!one || !two) return one || two;
+  const left = one.value, right = two.value;
+  if (left.protocol === 3 && right.protocol === 3 && left.cycleDay === right.cycleDay) {
+    // A device still on a stale copy of today's cycle must not undo a pass.
+    // A later failed review keeps its pass history and can still reset the word.
+    const passed = Number(hasPassedCycle(left)) - Number(hasPassedCycle(right));
+    if (passed) return passed > 0 ? one : two;
+  }
+  // Opening a stale session can change the saved card without answering a word.
+  // Compare actual learning events before storage or merge timestamps.
+  const learned = learningEvent(left) - learningEvent(right);
+  if (learned) return learned > 0 ? one : two;
+  return choose(one, two);
+}
+
 function stamp(value, previous, device, fallback, now) {
   if (isClock(previous) && same(previous.value, value)) {
     return fallback > previous.at ? {at: fallback, device, value} : previous;
@@ -51,7 +77,7 @@ export function mergeProgress(one, two) {
     .map(word => [word, merge(left[word], right[word])]));
   return {
     version: 1,
-    memories: mergeMap(one.memories, two.memories, choose),
+    memories: mergeMap(one.memories, two.memories, chooseMemory),
     overrides: mergeMap(one.overrides, two.overrides, choose),
     aliases: mergeMap(one.aliases, two.aliases, (a = [], b = []) => [...new Set([...a, ...b])].sort()),
     logs: uniqueTimeline([...one.logs, ...two.logs]),

@@ -118,13 +118,15 @@ export function summarizeStudy(logs, now = Date.now(), rounds = []) {
 }
 
 export function heatLevel(practiced) {
-  if (practiced >= 20) return 4;
-  if (practiced >= 10) return 3;
-  if (practiced >= 5) return 2;
+  if (practiced >= 150) return 5;
+  if (practiced >= 80) return 4;
+  if (practiced >= 40) return 3;
+  if (practiced >= 10) return 2;
   return practiced > 0 ? 1 : 0;
 }
 
 export function studyTimeHeatLevel(milliseconds) {
+  if (milliseconds >= 30 * MINUTE) return 5;
   if (milliseconds >= 15 * MINUTE) return 4;
   if (milliseconds >= 5 * MINUTE) return 3;
   if (milliseconds >= MINUTE) return 2;

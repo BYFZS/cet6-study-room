@@ -1,5 +1,5 @@
 import {dayKey} from './learning-core.mjs?v=6';
-import {calendarDays, formatStudyTime, heatLevel, shiftMonth, studyTimeHeatLevel, summarizeStudy} from './study-analytics.mjs?v=42';
+import {calendarDays, formatStudyTime, heatLevel, shiftMonth, studyTimeHeatLevel, summarizeStudy} from './study-analytics.mjs?v=43';
 
 const dateTitle = key => {
   const [year, month, day] = key.split('-').map(Number);

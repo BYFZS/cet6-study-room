@@ -1,5 +1,5 @@
 import {captureProgress, materializeProgress, mergeProgress, readProgressClocks, verifyProgress}
-  from './sync-progress.mjs?v=10';
+  from './sync-progress.mjs?v=11';
 import {syncRequest as request} from './sync-transport.mjs';
 
 const encoder = new TextEncoder();

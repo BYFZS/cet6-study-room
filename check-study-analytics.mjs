@@ -32,7 +32,7 @@ const acrossHour = summarizeStudy([
 ], time(18, '20:00:00')).daily.get('2026-11-18');
 assert.equal(acrossHour.milliseconds, 45000);
 assert.deepEqual(acrossHour.hourlyMs, expectedHours({12:20000,13:25000}));
-assert.deepEqual([0, 1, 60000, 300000, 900000].map(studyTimeHeatLevel), [0, 1, 2, 3, 4]);
+assert.deepEqual([0, 1, 60000, 300000, 900000, 1800000].map(studyTimeHeatLevel), [0, 1, 2, 3, 4, 5]);
 assert.equal(repeated.length, 1);
 assert.equal(repeated[0].word, 'avoid');
 assert.equal(repeated[0].count, 3);
@@ -47,7 +47,7 @@ assert.equal(summarizeStudy([log('lack', 17, '09:00:00')]).daily.get('2026-11-17
 assert.equal(shiftMonth('2026-01', -1), '2025-12');
 assert.equal(calendarDays('2028-02').filter(Boolean).length, 29);
 assert.equal(calendarDays('2026-11')[6], '2026-11-01');
-assert.deepEqual([0, 1, 5, 10, 20].map(heatLevel), [0, 1, 2, 3, 4]);
+assert.deepEqual([0, 1, 9, 10, 39, 40, 79, 80, 149, 150].map(heatLevel), [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]);
 assert.equal(formatStudyTime(225000), '3 分 45 秒');
 const logged = summarizeStudy([
   log('avoid', 18, '08:00:30', {timing: timed(30000)}),
