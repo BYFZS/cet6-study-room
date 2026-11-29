@@ -1,4 +1,4 @@
-import {confusionWordDetails} from './confusion-word-details.mjs?v=1';
+import {confusionWordDetails} from './confusion-word-details.mjs?v=2';
 import {normalize,spellingMatches} from './learning-core.mjs?v=6';
 import {contrastCandidates} from './word-contrasts.mjs?v=10';
 
@@ -120,7 +120,7 @@ export function confusionComparisonHTML(word, other, deck, esc) {
     ? '<div class="confusionDistinction"><b>怎么区分</b><p>'+esc(distinction)+'</p></div>' : '';
   const entry = (item, label) => '<section class="confusionCard"><span class="confusionRole">'+label+'</span>'+
     '<b lang="en">'+esc(item.word)+'</b><div class="confusionMeaning">'+meaningsByPartOfSpeechHTML(item,esc)+'</div>'+
-    (item.usage ? '<p>'+esc(item.usage)+'</p>' : '')+
+    (item.usageText ? '<p>'+esc(item.usageText)+'</p>' : '')+
     (item.collocation ? '<p class="confusionCollocation">'+esc(item.collocation)+'</p>' : '')+
     (item.example ? '<p class="confusionExample"><span lang="en">'+esc(item.example)+'</span>'+
       (item.translation?'<span>'+esc(item.translation)+'</span>':'')+'</p>' : '')+'</section>';

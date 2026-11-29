@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {mergeWordDecks} from './dist/learning-core.mjs';
-import {morphologyHTML,wordFamilyHTML,wordNoteFields} from './dist/feedback-notes.mjs';
+import {morphologyHTML,wordFamilyHTML,wordNoteFields,confusionComparisonHTML} from './dist/feedback-notes.mjs';
 
 const read=name=>JSON.parse(readFileSync(new URL(`./dist/${name}.json`,import.meta.url),'utf8').replace(/^\uFEFF/,''));
 const deck=mergeWordDecks(['base-words','paper-words','paper-extra-reading','paper-extra-mixed','paper-writing-translation'].map(read));
@@ -46,6 +46,15 @@ for(const [word, related] of Object.entries({advancement:['advance','advanced'],
  const html=wordFamilyHTML(item,esc);
  for(const term of related) assert.ok(html.includes('>'+term+'</b>'),word+' → '+term);
 }
+const goal = {word:'advancement',pos:'n',meaning:'进步',...parts.get('advancement')};
+const referenceComparison = confusionComparisonHTML(goal,{word:'process',meaning:'过程'},[goal],esc);
+assert.match(referenceComparison,/the application process/);
+assert.match(referenceComparison,/The application process takes about two weeks/);
+assert.match(referenceComparison,/process of doing something/);
+assert.doesNotMatch(referenceComparison,/\[object Object\]/);
+const commitNote = trainingWord('commit to').phrase;
+assert.deepEqual(commitNote.parts.map(({form})=>form),['commit','to']);
+assert.match(commitNote.note,/-ing/);
 assert.match(morphologyHTML(trainingWord('situated'),esc),/situate.*-ed.*situs/s);
 assert.match(wordFamilyHTML(trainingWord('situated'),esc),/>situate<.*>situation<.*>situational</s);
 assert.match(morphologyHTML(trainingWord('coordinate'),esc),/>co-</);
