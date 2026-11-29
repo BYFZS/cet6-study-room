@@ -59,20 +59,43 @@
     let swipe;
     const ready = () => !training.hidden && !next.hidden && !next.disabled && !document.querySelector('dialog[open]');
     const reset = () => { swipe = undefined; };
-    training.addEventListener('pointerdown', event => {
-      if (!event.isPrimary) { reset(); return; }
-      if (event.pointerType !== 'touch' || !ready() ||
-          event.clientX < 24 || event.clientX > window.innerWidth - 24 ||
-          event.target.closest('button,a,input,select,textarea,label,summary,[contenteditable]')) return;
-      swipe = {id:event.pointerId, x:event.clientX, y:event.clientY};
-    });
-    training.addEventListener('pointercancel', reset);
-    training.addEventListener('pointerup', event => {
-      if (!swipe || swipe.id !== event.pointerId) return;
-      const dx = event.clientX - swipe.x;
-      const dy = Math.abs(event.clientY - swipe.y);
+    const isHorizontal = (dx, dy) => dx > Math.abs(dy) * 1.35;
+
+    training.addEventListener('touchstart', event => {
       reset();
-      if (!ready() || dx < 65 || dx < dy * 1.7 || window.getSelection()?.toString()) return;
+      if (event.touches.length !== 1 || !ready() ||
+          event.target.closest('input,select,textarea,[contenteditable]')) return;
+      const touch = event.changedTouches[0];
+      swipe = {id:touch.identifier, x:touch.clientX, y:touch.clientY, horizontal:false};
+    }, {passive:true});
+
+    // Keep receiving events when the finger moves off the card. Once the gesture is
+    // horizontal, cancel its default action so lifting on a button can't tap it.
+    document.addEventListener('touchmove', event => {
+      if (!swipe) return;
+      if (!ready() || event.touches.length !== 1) { reset(); return; }
+      const touch = [...event.changedTouches].find(item => item.identifier === swipe.id);
+      if (!touch) return;
+      const dx = touch.clientX - swipe.x;
+      const dy = touch.clientY - swipe.y;
+      if (!swipe.horizontal) {
+        if (Math.abs(dy) >= 12 && !isHorizontal(dx, dy)) { reset(); return; }
+        if (dx < 12 || !isHorizontal(dx, dy)) return;
+        swipe.horizontal = true;
+      }
+      if (event.cancelable) event.preventDefault();
+    }, {capture:true, passive:false});
+    document.addEventListener('touchcancel', reset, {capture:true, passive:true});
+    document.addEventListener('touchend', event => {
+      if (!swipe) return;
+      const gesture = swipe;
+      reset();
+      const touch = [...event.changedTouches].find(item => item.identifier === gesture.id);
+      if (!touch || !gesture.horizontal || !ready() || window.getSelection()?.toString()) return;
+      const dx = touch.clientX - gesture.x;
+      const dy = touch.clientY - gesture.y;
+      if (dx < 48 || !isHorizontal(dx, dy)) return;
+      if (event.cancelable) event.preventDefault();
       next.click();
       if (!training.hidden) {
         window.scrollTo(0, 0);
@@ -83,7 +106,7 @@
           ], {duration:155, easing:'ease-out'});
         }
       }
-    });
+    }, {capture:true, passive:false});
   }
 
   document.addEventListener('DOMContentLoaded', () => {

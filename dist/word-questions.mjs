@@ -21,6 +21,7 @@ export function wordQuestionContext(card, word) {
 export function initWordQuestions($) {
   const dialog = $('wordQuestionDialog');
   const pair = $('wordQuestionPair');
+  const form = $('wordQuestionForm');
   const prompt = $('wordQuestionPrompt');
   const send = $('wordQuestionSend');
   const status = $('wordQuestionStatus');
@@ -47,7 +48,15 @@ export function initWordQuestions($) {
     $('showSync').click();
   };
 
-  $('wordQuestionForm').onsubmit = async event => {
+  prompt.enterKeyHint = 'send';
+  prompt.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey ||
+        event.isComposing || event.keyCode === 229 || event.defaultPrevented) return;
+    event.preventDefault();
+    if (!event.repeat && !send.disabled) form.requestSubmit(send);
+  });
+
+  form.onsubmit = async event => {
     event.preventDefault();
     if (request) return;
     const question = prompt.value.trim();

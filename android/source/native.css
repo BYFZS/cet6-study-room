@@ -29,7 +29,8 @@ body.nativeCompactNavigation > header {
 .nativeMenuItems a[aria-current="page"] {font-weight:700; background:#d4e4d5; color:#164539}
 [data-theme="dark"] .nativeMenuItems a[aria-current="page"] {background:#afdcbd; color:#153829}
 .nativeMenuItems svg {width:20px; height:20px; flex:none}
-body.cet6Native #training:has(#nextCard:not([hidden])) {padding-bottom:65px; touch-action:pan-y pinch-zoom}
+body.cet6Native #training.withFeedback {touch-action:pan-y pinch-zoom}
+body.cet6Native #training:has(#nextCard:not([hidden])) {padding-bottom:65px}
 body.cet6Native #nextCard:not([hidden]) {
   position:fixed; z-index:3; inset-inline:12px; bottom:12px; width:auto; min-height:48px;
   font-size:15px; border:1px solid var(--green); box-shadow:0 3px 14px #10181245;
