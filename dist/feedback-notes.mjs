@@ -47,6 +47,11 @@ export function spellingAlternative(answer, word) {
   return [...spellingAlternatives, ...synonyms].find(item => spellingMatches(answer, item.word));
 }
 
+export function wordNoteFields(note, pos) {
+  if (!note) return {};
+  return pos && pos !== 'phrase' ? {usage:note} : {phrase:note};
+}
+
 export function wordFamilyHTML(word, esc) {
   if (!word.family) return '';
   const {words, note} = word.family;
@@ -58,7 +63,7 @@ export function wordFamilyHTML(word, esc) {
 }
 
 export function morphologyHTML(word, esc) {
-  const data = word.phrase || word.morphology;
+  const data = word.phrase || word.usage || word.morphology;
   const heading = data?.heading || (word.phrase ? '短语构成' : '词根和词缀');
   const prefix = form => !word.phrase && /^[a-zA-Z]+-$/.test(form) &&
     word.word.startsWith(form.slice(0,-1));
@@ -69,8 +74,8 @@ export function morphologyHTML(word, esc) {
     (data.note ? '<p class="constructionNote">'+esc(data.note)+'</p>' : '')+
     (data.source && /^https:\/\/[^\s]+$/.test(data.source)
       ? '<a class="fine constructionNote" href="'+esc(data.source)+'" target="_blank" rel="noopener">查词源 ↗</a>' : '')+'</div>' : '';
-  const examples = word.phrase?.examples?.length ? '<h4>搭配与用法</h4><ul>' +
-    word.phrase.examples.map(([example, meaning]) =>
+  const examples = data?.examples?.length ? '<h4>搭配与用法</h4><ul>' +
+    data.examples.map(([example, meaning]) =>
       '<li><b lang="en">'+esc(example)+'</b> · '+esc(meaning)+'</li>').join('') + '</ul>' : '';
   const relevant = references.filter(([form]) =>
     word.word.startsWith(form.slice(0,-1)) && data?.parts?.some(item => item.form === form));

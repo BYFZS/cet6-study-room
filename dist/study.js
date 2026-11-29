@@ -1,8 +1,9 @@
+import {wordNoteFields} from './feedback-notes.mjs?v=36';
 import {filterMistakes} from './mistake-filters.mjs?v=27';
 import {attachRelations,attachSynonymSenses} from './word-contrasts.mjs?v=10';
 import {BASE_KEY,LEARN_KEY,DAY,dayKey,gradeBaseline,emptyDB,newMemory,syncBaseline,isWeak,isStable,recordReview,selectWords,validateBackup} from './learning-core.mjs?v=32';
 import {migrateThree,passedToday,weakThree,selectThreeWords,mergeWordDecks,selectPassedWords,previouslyPassed,markWordEasy,reviewDueTime,REVIEW_INTERVALS,EASY_REVIEW_DAYS} from './learning-core.mjs?v=32';
-import {initThreeUI,reconcilePausedCard} from './three-round-ui.mjs?v=49';
+import {initThreeUI,reconcilePausedCard} from './three-round-ui.mjs?v=50';
 import {setupSyncUI} from './sync-ui.mjs?v=29';
 import {summarizeStudy} from './study-analytics.mjs?v=42';
 import {setupStudyStats} from './study-stats-ui.mjs?v=42';
@@ -192,7 +193,7 @@ try {
   loadStudyFiles(['word-relations-a.json?v=20','word-relations-b.json?v=2','synonym-senses-priority.json?v=11','synonym-senses-general.json?v=11','synonym-senses-usage.json?v=12']),
   loadStudyFiles(['context-hints-a.json?v=12','context-hints-b.json?v=12','context-combinations.json?v=12',
    'word-parts-prefixes.json?v=27','word-parts-roots.json?v=27','word-pos-a.json?v=13','word-pos-b.json?v=13',
-   'word-families.json?v=27','word-phrase-notes.json?v=27','word-pos-glosses.json?v=13','distractor-pos.json?v=13','word-syllables.json?v=13'])
+   'word-families.json?v=28','word-phrase-notes.json?v=27','word-pos-glosses.json?v=13','distractor-pos.json?v=13','word-syllables.json?v=13'])
  ]);
  const [hintA,hintB,combinations,prefixes,roots,posA,posB,families,phrases,glosses,distractorPos,syllables] = details;
  deck=attachSynonymSenses(attachRelations(mergeWordDecks(responses),...relations.slice(0,2)),...relations.slice(2));
@@ -202,7 +203,7 @@ try {
  const morphology={...roots,...prefixes},positions={...posA,...posB};
  const familyByWord=new Map(families.flatMap(family=>family.words.map(([term])=>[term,family])));
  optionPositions={...distractorPos,...Object.fromEntries(families.flatMap(group=>group.words.map(([term,pos])=>[term,pos]))),...positions};
- deck=deck.map(word=>({...word,morphology:morphology[word.word],pos:positions[word.word],posGlosses:glosses[word.word],syllables:syllables[word.word],family:familyByWord.get(word.word),phrase:phrases[word.word]}));
+ deck=deck.map(word=>({...word,morphology:morphology[word.word],pos:positions[word.word],posGlosses:glosses[word.word],syllables:syllables[word.word],family:familyByWord.get(word.word),...wordNoteFields(phrases[word.word],positions[word.word])}));
  $('startRound').disabled=false;
  quiz=setupContextQuiz({$,esc,getDB:()=>db,getDeck:()=>deck,hints:{...hintA,...hintB},combinations,openView:view,save,message});
  renderHome();

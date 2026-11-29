@@ -1,19 +1,20 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {mergeWordDecks} from './dist/learning-core.mjs';
-import {morphologyHTML,wordFamilyHTML} from './dist/feedback-notes.mjs';
+import {morphologyHTML,wordFamilyHTML,wordNoteFields} from './dist/feedback-notes.mjs';
 
 const read=name=>JSON.parse(readFileSync(new URL(`./dist/${name}.json`,import.meta.url),'utf8').replace(/^\uFEFF/,''));
 const deck=mergeWordDecks(['base-words','paper-words','paper-extra-reading','paper-extra-mixed','paper-writing-translation'].map(read));
 const words=new Set(deck.map(({word})=>word));
 const parts=new Map();
+const positions={...read('word-pos-a'),...read('word-pos-b')};
 for(const name of ['word-parts-roots','word-parts-prefixes','word-phrase-notes']){
  for(const [word,entry] of Object.entries(read(name))){
   if(!words.has(word)) continue;
   assert.ok(!parts.has(word),`duplicate entry: ${word}`);
   assert.ok(entry.parts.length&&entry.parts.every(part=>part.form.trim()&&part.meaning.trim()),word);
   if(name==='word-phrase-notes') assert.ok(entry.examples.length&&entry.examples.every(([phrase,meaning])=>phrase.trim()&&meaning.trim()),word);
-  parts.set(word,{[name==='word-phrase-notes'?'phrase':'morphology']:entry});
+  parts.set(word,name==='word-phrase-notes'?wordNoteFields(entry,positions[word]):{morphology:entry});
  }
 }
 const families=new Map();
@@ -34,9 +35,16 @@ for(const word of words){
  if(item.phrase){
   assert.match(morphologyHTML(item,esc),/<h4>搭配与用法<\/h4>/,word);
   assert.equal(wordFamilyHTML(item,esc),'',word);
- }else if(!independent.includes(word)){
+ }else if(!independent.includes(word)&&(!item.usage||item.family)){
   assert.ok(wordFamilyHTML(item,esc).includes('class="posLabel"'),`missing family and its POS: ${word}`);
  }
+}
+for(const [word, related] of Object.entries({advancement:['advance','advanced'],collective:['collect','collectively','collectivism'],collectivism:['collective'],achieve:['achievement']})){
+ const item=trainingWord(word);
+ assert.ok(item.usage&&!item.phrase,word);
+ assert.match(morphologyHTML(item,esc),/<h4>搭配与用法<\/h4>/,word);
+ const html=wordFamilyHTML(item,esc);
+ for(const term of related) assert.ok(html.includes('>'+term+'</b>'),word+' → '+term);
 }
 assert.match(morphologyHTML(trainingWord('situated'),esc),/situate.*-ed.*situs/s);
 assert.match(wordFamilyHTML(trainingWord('situated'),esc),/>situate<.*>situation<.*>situational</s);
