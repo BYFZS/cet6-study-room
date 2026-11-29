@@ -265,24 +265,26 @@
     ]
   },
   "have access to": {
+    "heading": "短语构成",
     "parts": [
       {
+        "form": "have",
+        "meaning": "拥有"
+      },
+      {
         "form": "access",
-        "meaning": "进入、使用或获得的机会"
+        "meaning": "进入或使用的机会、权限"
       },
       {
         "form": "to",
-        "meaning": "引出可获得或使用的对象"
+        "meaning": "引出可以使用的资源或进入的地方"
       }
     ],
+    "note": "可表示能进入某地，也可表示有权使用资源或获得服务。",
     "examples": [
       [
-        "have access to a library",
-        "能使用图书馆"
-      ],
-      [
-        "get access to the data",
-        "获得数据访问权限"
+        "have access to healthcare",
+        "能够获得医疗服务"
       ]
     ]
   },
@@ -465,46 +467,42 @@
     ]
   },
   "in person": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "in person",
-        "meaning": "本人、亲自到场"
+        "form": "in",
+        "meaning": "表示采用某种方式"
       },
       {
         "form": "person",
-        "meaning": "人、本人"
+        "meaning": "人；本人"
       }
     ],
+    "note": "整体表示亲自到场或面对面交流。",
     "examples": [
       [
-        "attend the interview in person",
-        "亲自参加面试"
-      ],
-      [
-        "meet someone in person",
-        "和某人当面见面"
+        "meet in person",
+        "当面见"
       ]
     ]
   },
   "at large": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "at large",
-        "meaning": "固定表达，可表示整体上，也可表示仍在逃"
+        "form": "at",
+        "meaning": "介词，与 large 构成固定搭配"
       },
       {
         "form": "large",
-        "meaning": "意义取决于整条短语和语境"
+        "meaning": "在这个短语中有自由、不受限制的含义，也可表示整体范围"
       }
     ],
+    "note": "用于嫌疑人时表示仍未被抓获；用于 the public at large 时指全体公众。",
     "examples": [
       [
-        "society at large",
-        "整个社会"
-      ],
-      [
-        "The suspect is still at large.",
-        "嫌疑人仍在逃。"
+        "remain at large",
+        "仍然在逃"
       ]
     ]
   },
@@ -554,24 +552,22 @@
     ]
   },
   "in part": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "in part",
-        "meaning": "部分地、一定程度上"
+        "form": "in",
+        "meaning": "介词，这里指在某种程度上"
       },
       {
         "form": "part",
-        "meaning": "部分"
+        "meaning": "一部分"
       }
     ],
+    "note": "整体表示部分地，常见于解释某事的部分原因。",
     "examples": [
       [
-        "in part because of the cost",
-        "部分原因在于成本"
-      ],
-      [
-        "partly due to the delay",
-        "部分是因为延误"
+        "due in part to rising costs",
+        "部分原因在于成本上涨"
       ]
     ]
   },
@@ -598,24 +594,22 @@
     ]
   },
   "as a result": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "as a result",
-        "meaning": "因此、结果是"
+        "form": "as",
+        "meaning": "表示作为"
       },
       {
         "form": "result",
         "meaning": "结果"
       }
     ],
+    "note": "用于引出已经发生的结果。as a result of 后接名词或 -ing，说明原因。",
     "examples": [
       [
-        "As a result, costs fell.",
-        "因此，成本下降了。"
-      ],
-      [
-        "as a result of the change",
-        "由于这一改变"
+        "As a result, demand fell.",
+        "因此，需求下降了。"
       ]
     ]
   },
@@ -642,24 +636,22 @@
     ]
   },
   "in charge": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "in charge",
-        "meaning": "负责、掌管"
+        "form": "in",
+        "meaning": "表示处于某种状态"
       },
       {
         "form": "charge",
-        "meaning": "责任、管理"
+        "meaning": "负责、掌管"
       }
     ],
+    "note": "表示负责或主管。in charge of 后接所负责的人或事。",
     "examples": [
       [
-        "be in charge of the project",
-        "负责这个项目"
-      ],
-      [
-        "take charge of the team",
-        "接管团队"
+        "be in charge of recruitment",
+        "负责招聘"
       ]
     ]
   },
@@ -752,24 +744,22 @@
     ]
   },
   "in control": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "in control",
-        "meaning": "掌控局面"
+        "form": "in",
+        "meaning": "表示处于某种状态"
       },
       {
         "form": "control",
-        "meaning": "控制、支配"
+        "meaning": "控制；掌控"
       }
     ],
+    "note": "表示掌控着局势，in control of 引出所掌控的事物。",
     "examples": [
       [
-        "be in control of the situation",
-        "掌控局面"
-      ],
-      [
-        "bring a fire under control",
-        "控制住火势"
+        "stay in control",
+        "保持掌控"
       ]
     ]
   },
@@ -840,24 +830,26 @@
     ]
   },
   "get rid of": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "get rid of",
-        "meaning": "摆脱、除去"
+        "form": "get",
+        "meaning": "进入某种状态"
+      },
+      {
+        "form": "rid",
+        "meaning": "摆脱了……的"
       },
       {
         "form": "of",
-        "meaning": "引出要除去的对象"
+        "meaning": "引出要去掉或摆脱的人或事"
       }
     ],
+    "note": "既可指丢弃东西，也可指摆脱麻烦。",
     "examples": [
       [
-        "get rid of unwanted files",
-        "删除不需要的文件"
-      ],
-      [
-        "get rid of a bad habit",
-        "改掉坏习惯"
+        "get rid of old habits",
+        "改掉旧习惯"
       ]
     ]
   },
@@ -906,24 +898,22 @@
     ]
   },
   "ought to": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "ought to",
-        "meaning": "表示应该或按理说会"
+        "form": "ought",
+        "meaning": "情态动词，表示应该"
       },
       {
         "form": "to",
-        "meaning": "后接动词原形"
+        "meaning": "后接动词原形，与 ought 连用"
       }
     ],
+    "note": "ought to do 表示应该做某事，也能表达按常理推测。",
     "examples": [
       [
-        "You ought to check the figures.",
-        "你应该核对数据。"
-      ],
-      [
-        "It ought to work.",
-        "按理说行得通。"
+        "You ought to get some rest.",
+        "你应该休息一下。"
       ]
     ]
   },
@@ -1167,16 +1157,22 @@
     ]
   },
   "status quo": {
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "status quo",
-        "meaning": "作为整体记忆，指现有的局面或制度"
+        "form": "status",
+        "meaning": "状态；地位"
+      },
+      {
+        "form": "quo",
+        "meaning": "拉丁语遗留成分，在现代英语中通常不单独用"
       }
     ],
+    "note": "固定拉丁语借词，整体表示现状。常写成 the status quo。",
     "examples": [
       [
-        "maintain the status quo",
-        "维持现状"
+        "challenge the status quo",
+        "挑战现状"
       ]
     ]
   },
@@ -1361,17 +1357,22 @@
     ]
   },
   "confide in": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "confide in",
-        "meaning": "向……吐露心事；信任并倾诉"
+        "form": "confide",
+        "meaning": "吐露秘密或心事"
+      },
+      {
+        "form": "in",
+        "meaning": "引出信任和倾诉的人"
       }
     ],
+    "note": "confide in someone 强调信任某人并向其倾诉。confide something to someone 则把说出来的事作为宾语。",
     "examples": [
       [
-        "confide in a friend",
-        "向朋友倾诉"
+        "confide in a close friend",
+        "向密友吐露心事"
       ]
     ]
   },
@@ -1556,17 +1557,22 @@
     ]
   },
   "push limits": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "push limits",
-        "meaning": "挑战极限；突破界限"
+        "form": "push",
+        "meaning": "向前推，这里引申为试着突破"
+      },
+      {
+        "form": "limits",
+        "meaning": "界限、极限"
       }
     ],
+    "note": "push limits 或 push the limits 表示尝试突破现有能力或规则的边界。",
     "examples": [
       [
-        "push limits in design",
-        "突破设计的界限"
+        "push the limits of technology",
+        "挑战技术极限"
       ]
     ]
   },
@@ -1646,28 +1652,38 @@
     ]
   },
   "a shoulder to cry on": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "a shoulder to cry on",
-        "meaning": "可以倾诉或依靠的人"
+        "form": "shoulder",
+        "meaning": "肩膀，这里借指可以依靠的人"
+      },
+      {
+        "form": "cry on",
+        "meaning": "靠着……哭，on 回指前面的肩膀"
       }
     ],
+    "note": "这个短语用靠着肩膀哭的画面，指遇到困难时愿意听你倾诉、给你安慰的人。",
     "examples": [
       [
-        "offer a shoulder to cry on",
-        "给人一个倾诉的肩膀"
+        "offer someone a shoulder to cry on",
+        "给某人一个可以倾诉的肩膀"
       ]
     ]
   },
   "tend to": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "tend to",
-        "meaning": "往往会；倾向于"
+        "form": "tend",
+        "meaning": "往往会；有某种倾向"
+      },
+      {
+        "form": "to",
+        "meaning": "不定式标记，后接动词原形"
       }
     ],
+    "note": "这里是 tend to do，表示经常会做某事。tend to a patient 则是照料病人，句型不同。",
     "examples": [
       [
         "tend to overlook details",
@@ -1736,17 +1752,26 @@
     ]
   },
   "fall victim to": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "fall victim to",
-        "meaning": "成为……的受害者；深受……之害"
+        "form": "fall",
+        "meaning": "进入某种状态"
+      },
+      {
+        "form": "victim",
+        "meaning": "受害者"
+      },
+      {
+        "form": "to",
+        "meaning": "介词，引出导致受害的人或事"
       }
     ],
+    "note": "整体表示遭受某事的侵害。victim 在这个固定结构中通常不带冠词。",
     "examples": [
       [
-        "fall victim to fraud",
-        "遭遇诈骗"
+        "fall victim to a scam",
+        "受骗上当"
       ]
     ]
   },
@@ -1916,17 +1941,26 @@
     ]
   },
   "bury one's head in the sand": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "bury one's head in the sand",
-        "meaning": "逃避现实；对问题视而不见"
+        "form": "bury",
+        "meaning": "埋藏、埋起来"
+      },
+      {
+        "form": "one's head",
+        "meaning": "某人自己的头"
+      },
+      {
+        "form": "in the sand",
+        "meaning": "在沙子里"
       }
     ],
+    "note": "这是比喻，表示因为不愿面对而装作问题不存在。头是谁的，one’s 就换成谁的物主限定词。",
     "examples": [
       [
-        "bury one's head in the sand",
-        "逃避现实"
+        "Don't bury your head in the sand.",
+        "别对问题视而不见。"
       ]
     ]
   },
@@ -1946,14 +1980,23 @@
     ]
   },
   "commit to": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "commit to",
-        "meaning": "承诺做；致力于"
+        "form": "commit",
+        "meaning": "作出承诺；投入"
+      },
+      {
+        "form": "to",
+        "meaning": "介词，引出承诺去做的事或投入的目标"
       }
     ],
+    "note": "这里的 to 是介词，后接名词或动词的 -ing 形式。commit a crime 则是“犯罪”，属于 commit 的另一个义项。",
     "examples": [
+      [
+        "commit to a plan",
+        "承诺按计划行事"
+      ],
       [
         "commit to reducing waste",
         "承诺减少浪费"
@@ -1976,17 +2019,22 @@
     ]
   },
   "at a crossroads": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "at a crossroads",
-        "meaning": "处在十字路口；面临关键抉择"
+        "form": "at",
+        "meaning": "表示处在某个地点或节点"
+      },
+      {
+        "form": "crossroads",
+        "meaning": "十字路口；转折关头，单复数同形"
       }
     ],
+    "note": "既可以表示在实际的十字路口，也可以比喻处于需要作出抉择的关头。",
     "examples": [
       [
         "find oneself at a crossroads",
-        "发现自己面临抉择"
+        "发现自己面临关键抉择"
       ]
     ]
   },
@@ -2366,13 +2414,22 @@
     ]
   },
   "be rooted in": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "be rooted in",
-        "meaning": "根源在于；根植于"
+        "form": "be",
+        "meaning": "与 rooted 一起描述状态"
+      },
+      {
+        "form": "rooted",
+        "meaning": "扎根的，来自 root（根；使扎根）"
+      },
+      {
+        "form": "in",
+        "meaning": "引出根源或所依托的环境"
       }
     ],
+    "note": "在抽象语境里常说明一个做法、观念或问题的根源。be 可随主语和时态变化。",
     "examples": [
       [
         "be rooted in tradition",
@@ -2486,17 +2543,26 @@
     ]
   },
   "have yet to": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "have yet to",
-        "meaning": "尚未；还没做"
+        "form": "have",
+        "meaning": "这个结构的一部分，随主语变为 has"
+      },
+      {
+        "form": "yet",
+        "meaning": "截至目前；到现在"
+      },
+      {
+        "form": "to",
+        "meaning": "不定式标记，后接动词原形"
       }
     ],
+    "note": "have / has yet to do 表示某事截至目前还没做，往往暗示之后仍有可能。",
     "examples": [
       [
-        "have yet to decide",
-        "尚未决定"
+        "The results have yet to be published.",
+        "结果尚未公布。"
       ]
     ]
   },
@@ -2546,17 +2612,22 @@
     ]
   },
   "comfort blanket": {
-    "heading": "原文词义",
+    "heading": "短语构成",
     "parts": [
       {
-        "form": "comfort blanket",
-        "meaning": "给人安慰或安全感的事物"
+        "form": "comfort",
+        "meaning": "安慰；慰藉"
+      },
+      {
+        "form": "blanket",
+        "meaning": "毯子"
       }
     ],
+    "note": "可指给人安全感的毯子，也可比喻让人安心或依赖的事物。",
     "examples": [
       [
-        "an emotional comfort blanket",
-        "给人安全感的依靠"
+        "use a routine as a comfort blanket",
+        "把熟悉的日常安排当作一种慰藉"
       ]
     ]
   },

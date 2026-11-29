@@ -355,3 +355,8 @@ body.vocabularySubpage > header,
 .wordActions button{margin:0}
 .wordActions [data-library-easy][aria-pressed="true"]{background:var(--library-easy-bg,#dfeddc);color:var(--library-easy-text,#224b3d);border-color:var(--library-easy-border,#b9d4b9)}
 [data-theme="dark"] .wordActions{--library-easy-bg:#325440;--library-easy-text:#e3f5e9;--library-easy-border:#5a826c}
+
+/* Keep the comparison full width and put the distinction beneath both cards. */
+#confusionComparison:not([hidden]),.confusionContent {display:block;min-width:0}
+.confusionDistinction {margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.confusionDistinction p {margin:4px 0 0;line-height:1.55}

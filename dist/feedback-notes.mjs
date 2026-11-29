@@ -1,3 +1,4 @@
+import {confusionWordDetails} from './confusion-word-details.mjs?v=1';
 import {normalize,spellingMatches} from './learning-core.mjs?v=6';
 import {contrastCandidates} from './word-contrasts.mjs?v=10';
 
@@ -109,11 +110,17 @@ export function findMistakenWord(card, word, deck) {
 }
 
 export function confusionComparisonHTML(word, other, deck, esc) {
-  const otherWord = deck.find(item => item.word === other.word) || other;
-  const note = other.note && other.note !== '注意词形与词义的区别。'
-    ? '<p>'+esc(other.note)+'</p>' : '';
+  const detail = Object.hasOwn(confusionWordDetails, other.word) ? confusionWordDetails[other.word] : {};
+  const otherWord = {...other, ...detail, ...deck.find(item => item.word === other.word)};
+  const pair = new Set([word.word, other.word]);
+  const distinction = pair.has('progress') && pair.has('process')
+    ? 'progress 看取得了多少进展，常用 make progress；process 看经过哪些步骤，常用 the process of doing something。比如申请流程用 the application process，申请有了进展用 make progress on the application。'
+    : other.note;
+  const note = distinction && distinction !== '注意词形与词义的区别。'
+    ? '<div class="confusionDistinction"><b>怎么区分</b><p>'+esc(distinction)+'</p></div>' : '';
   const entry = (item, label) => '<section class="confusionCard"><span class="confusionRole">'+label+'</span>'+
-    '<b lang="en">'+esc(item.word)+'</b><p class="confusionMeaning">'+esc(item.meaning)+'</p>'+
+    '<b lang="en">'+esc(item.word)+'</b><div class="confusionMeaning">'+meaningsByPartOfSpeechHTML(item,esc)+'</div>'+
+    (item.usage ? '<p>'+esc(item.usage)+'</p>' : '')+
     (item.collocation ? '<p class="confusionCollocation">'+esc(item.collocation)+'</p>' : '')+
     (item.example ? '<p class="confusionExample"><span lang="en">'+esc(item.example)+'</span>'+
       (item.translation?'<span>'+esc(item.translation)+'</span>':'')+'</p>' : '')+'</section>';
