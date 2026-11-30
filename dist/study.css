@@ -366,3 +366,7 @@ body.vocabularySubpage > header,
 #confusionComparison:not([hidden]),.confusionContent {display:block;min-width:0}
 .confusionDistinction {margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
 .confusionDistinction p {margin:4px 0 0;line-height:1.55}
+
+.simpleEquivalents {border-inline-start-width:3px;border-inline-start-color:var(--green)}
+.simpleEquivalents h5 {color:var(--green)}
+.simpleEquivalents .posLabel {vertical-align:middle}

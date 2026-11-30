@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {simpleEquivalents} from './dist/simple-equivalents.mjs';
 import {mergeWordDecks,normalize} from './dist/learning-core.mjs';
 import {attachRelations,attachSynonymSenses,harderOptions,contrastCandidates} from './dist/word-contrasts.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
@@ -17,6 +18,16 @@ for(const [word,senses] of grouped){
   assert.equal(new Set(items.map(item=>item.word.toLowerCase())).size,items.length,word);
   assert.ok(items.every(item=>item.word.trim()&&item.meaning.trim()&&item.word.toLowerCase()!==word),word);
  }
+}
+for(const [word,replacement] of [['retain','keep'],['distinguish','tell apart'],['utilize','make use of'],['commit to','promise to']]){
+ assert.ok(simpleEquivalents(word).some(item=>item.word===replacement),word);
+}
+for(const item of deck){
+ const simpler=simpleEquivalents(item.word);
+ const terms=new Set(simpler.map(entry=>entry.word.toLowerCase()));
+ assert.equal(terms.size,simpler.length,item.word);
+ assert.ok(simpler.every(entry=>entry.meaning.trim()&&entry.word!==item.word),item.word);
+ assert.ok(harderOptions(item,deck,2).every(option=>option.kind==='answer'||!terms.has(option.word.toLowerCase())),item.word);
 }
 assert.equal(grouped.length,141);
 assert.equal(deck.find(word=>word.word==='account').relations.senses.length,4);

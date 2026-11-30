@@ -1,7 +1,8 @@
+import {simpleEquivalents} from './simple-equivalents.mjs?v=1';
 import {dayKey,gradeWordRecall,passedToday,prepareThree,recordStage,selectThreeWords,normalize,selectPassedWords,canSpotCheck,recordSpotCheck,needsSpellingAid,spellingMatches,recordSpellingAid,markWordEasy,isEasyCoolingDown,reviewDueTime,EASY_REVIEW_DAYS} from './learning-core.mjs?v=31';
 import {planTraining,attachAnswerTiming} from './adaptive-training.mjs?v=29';
-import {harderOptions,contrastCandidates} from './word-contrasts.mjs?v=10';
-import {partOfSpeechHTML,meaningsByPartOfSpeechHTML,morphologyHTML,wordFamilyHTML,spellingAlternative,confusionHTML,confusionComparisonHTML,findMistakenWord} from './feedback-notes.mjs?v=38';
+import {harderOptions,contrastCandidates} from './word-contrasts.mjs?v=11';
+import {partOfSpeechHTML,meaningsByPartOfSpeechHTML,morphologyHTML,wordFamilyHTML,spellingAlternative,confusionHTML,confusionComparisonHTML,findMistakenWord} from './feedback-notes.mjs?v=39';
 import {initWordQuestions} from './word-questions.mjs?v=29';
 import {playAnswerSound,readSoundSettings} from './answer-sounds.mjs?v=44';
 import {createWordPronunciation} from './word-pronunciation.mjs?v=46';
@@ -24,7 +25,7 @@ export function reconcilePausedCard(session, local, incoming, now = Date.now()) 
  session.queue = [card.word, ...session.queue.filter(word => word !== card.word)];
  session.current = null;
 }
-const CHOICE_VERSION=3;
+const CHOICE_VERSION=4;
 export function initThreeUI({$,getDeck,getDB,getOptionPosition=()=>undefined,view,save,message,esc,beforeNext=()=>{},onGroupFinished=()=>{}}){
  const previousDialog=$('previousWordDialog');
  const confusionDialog=$('confusionDialog');
@@ -200,8 +201,9 @@ export function initThreeUI({$,getDeck,getDB,getOptionPosition=()=>undefined,vie
  });
  function relationHTML(w){
   const {synonyms=[],senses=[],confusables:listed=[],note}=w.relations||{};
+  const simpler=simpleEquivalents(w.word);
   const antonyms=antonymsFor(w.word);
-  const seen=new Set([w.word,...[...synonyms,...antonyms].map(item=>item.word.toLowerCase())]);
+  const seen=new Set([w.word,...[...simpler,...synonyms,...antonyms].map(item=>item.word.toLowerCase())]);
   const raw=[...listed,...contrastCandidates(w,getDeck()).slice(0,3)];
   const confusables=[];
   for(const item of raw){
@@ -214,8 +216,12 @@ export function initThreeUI({$,getDeck,getDB,getOptionPosition=()=>undefined,vie
   const meaningLine=item=>'<b lang="en">'+esc(item.word)+'</b> · '+esc(item.meaning)+(item.note?'<small>'+esc(item.note)+'</small>':'');
   const sensesHTML=senses.map(sense=>'<div class="synonymSense"><h5>'+esc(sense.label)+'</h5><ul>'
    +sense.items.map(item=>'<li>'+meaningLine(item)+'</li>').join('')+'</ul></div>').join('');
-  const synonymHTML=sensesHTML||synonyms.map(item=>'<p>'+meaningLine(item)+'</p>').join('');
-  return '<div class="wordRelations">'+(synonymHTML?'<section class="synonymNotes"><h4>近义词 / 近义表达</h4>'+synonymHTML+'</section>':'')
+  const simpleHTML=simpler.length?'<div class="synonymSense simpleEquivalents"><h5>更简单的说法</h5><ul>'+
+   simpler.map(item=>'<li>'+(/\s/.test(item.word)?'<span class="posLabel">短语</span> ':'')+meaningLine(item)+'</li>').join('')+'</ul></div>':'';
+  const repeated=new Set(simpler.map(({word})=>word.toLowerCase()));
+  const standard=synonyms.filter(item=>item.note||!repeated.has(item.word.toLowerCase()));
+  const synonymHTML=simpleHTML+(sensesHTML||standard.map(item=>'<p>'+meaningLine(item)+'</p>').join(''));
+  return '<div class="wordRelations">'+(synonymHTML?'<section class="synonymNotes"><h4>同义替换 / 近义表达</h4>'+synonymHTML+'</section>':'')
    +(antonyms.length?'<section class="antonymNotes"><h4>反义词</h4><div class="synonymSense"><ul>'+antonyms.map(item=>'<li>'+meaningLine(item)+'</li>').join('')+'</ul></div></section>':'')
    +(confusables.length?'<h4>易混淆词辨析</h4>'+confusables.map(item=>'<p>'+meaningLine(item)+'</p>').join(''):'')
    +(note?'<p class="fine">'+esc(note)+'</p>':'')+'</div>';

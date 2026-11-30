@@ -1,6 +1,6 @@
 import {confusionWordDetails} from './confusion-word-details.mjs?v=2';
 import {normalize,spellingMatches} from './learning-core.mjs?v=6';
-import {contrastCandidates} from './word-contrasts.mjs?v=10';
+import {contrastCandidates} from './word-contrasts.mjs?v=11';
 
 const references = [
   ['re-', '常表示「重新」或「向回」。如 rewrite（重写）、recall（回想）。',
