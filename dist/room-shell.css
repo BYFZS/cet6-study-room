@@ -69,12 +69,12 @@
 [data-theme="dark"] .analyticsMetrics dd{color:#edf6ef}
 [data-theme="dark"] .analyticsHeat :is(.heatWeek,.heatFuture){color:#a6bbae}
 [data-theme="dark"] :is(.analyticsHeat,.analyticsHours) :is(.heatCell,.hourHeatCell,.heatLegend [class^="heat"]){background:var(--heat-fill);color:var(--heat-ink,#edf6ef)}
-[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat0{--heat-fill:#252e33;--heat-ink:#b8c7cd;border-color:#62747b}
-[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat1{--heat-fill:#2a435b}
-[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat2{--heat-fill:#205d5b}
-[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat3{--heat-fill:#5bae90;--heat-ink:#102b22}
-[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat4{--heat-fill:#a1dec2;--heat-ink:#112c23}
-[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat5{--heat-fill:#e6f4b4;--heat-ink:#26350f}
+[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat0{--heat-fill:#242e29;--heat-ink:#b8c9bf;border-color:#657c70}
+[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat1{--heat-fill:#2d5340}
+[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat2{--heat-fill:#397556}
+[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat3{--heat-fill:#52b082;--heat-ink:#102b22}
+[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat4{--heat-fill:#89d6af;--heat-ink:#102b22}
+[data-theme="dark"] :is(.analyticsHeat,.analyticsHours) .heat5{--heat-fill:#bfebd5;--heat-ink:#102b22}
 [data-theme="dark"] .analyticsHeat .heatCell:is(:hover,[aria-pressed="true"]){border-color:#89b59d}
 [data-theme="dark"] .analyticsHeat .heatCell:is(:focus-visible,[aria-pressed="true"]){outline:2px solid #a9d8bb;outline-offset:1px}
 [data-theme="dark"] :is(.paperPane canvas,.paperPane iframe){color-scheme:light}

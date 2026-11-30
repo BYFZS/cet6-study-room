@@ -105,6 +105,9 @@
 .wordQuestionButton{margin-top:4px;border-color:#a9bda8}
 #wordQuestionDialog{box-sizing:border-box;width:calc(100% - 24px);max-width:660px;max-height:90dvh;margin:auto;padding:clamp(14px,4vw,24px);overflow:auto}
 #wordQuestionDialog h2{margin:0 0 8px}
+#wordQuestionDialog[data-positioned]{position:fixed;inset:auto;margin:0}
+@media(any-pointer:fine){#wordQuestionTitle{cursor:move;user-select:none}}
+[data-theme="dark"] #wordQuestionDialog::backdrop{background:#0a141066}
 #wordQuestionWord{font-size:15px;font-weight:600}
 #wordQuestionChat{display:grid;gap:8px;max-height:32dvh;overflow:auto;margin:10px 0}
 #wordQuestionChat:empty{display:none}

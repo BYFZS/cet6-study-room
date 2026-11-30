@@ -43,8 +43,19 @@ pronunciation = {"conduct": "kəndˈʌkt", "content": ("kˈɑːntɛnt" if args.a
 direct = {"conduct", "content"}
 british_word = args.accent == "en-GB" and not args.examples
 if british_word:
-    pronunciation.update({"achieve": "ətʃˈiːv", "effort": "ˈɛfət"})
-    direct.update({"achieve", "effort"})
+    # Use explicit sounds for words that the British model has stretched or stressed incorrectly.
+    british_overrides = {
+        "achieve": "ətʃˈiːv",
+        "effort": "ˈɛfət",
+        "decade": "ˈdɛkeɪd",
+        "demand": "dɪmˈɑːnd",
+        "commend": "kəmˈend.",
+        "hub": "ˈhʌb",
+        "wealth": "ˈwɛlθ",
+        "teach": "tˈiːtʃ",
+    }
+    pronunciation.update(british_overrides)
+    direct.update(british_overrides)
 # The Windows phonemizer cannot always open dictionaries from a Unicode path.
 data = Path(piper.__file__).parent / "espeak-ng-data"
 if not str(data).isascii():
@@ -55,6 +66,12 @@ config = SynthesisConfig(
     length_scale=1.06 if british_word else 1.12,
     noise_scale=0.18 if british_word else 0.40,
     noise_w_scale=0.18 if british_word else 0.40,
+    volume=0.8,
+)
+fixed_british_word_config = SynthesisConfig(
+    length_scale=1.06,
+    noise_scale=0,
+    noise_w_scale=0,
     volume=0.8,
 )
 for n, term in enumerate(sorted(deck), 1):
@@ -70,7 +87,8 @@ for n, term in enumerate(sorted(deck), 1):
         text = text.rstrip(".!?") + "."
     buffer = io.BytesIO()
     with wave.open(buffer, "wb") as wav:
-        voice.synthesize_wav(text, wav, syn_config=config)
+        word_config = fixed_british_word_config if british_word and term in british_overrides else config
+        voice.synthesize_wav(text, wav, syn_config=word_config)
     buffer.seek(0)
     with wave.open(buffer, "rb") as wav:
         encoder = Encoder()

@@ -18,8 +18,60 @@ export function wordQuestionContext(card, word) {
   };
 }
 
+function enableQuestionDrag(dialog, title) {
+  const inset = 12;
+  let drag;
+  let position;
+
+  function place(x, y) {
+    const {width, height} = dialog.getBoundingClientRect();
+    const viewport = document.documentElement;
+    position = {
+      x: Math.max(inset, Math.min(x, viewport.clientWidth - width - inset)),
+      y: Math.max(inset, Math.min(y, viewport.clientHeight - height - inset))
+    };
+    dialog.style.left = position.x + 'px';
+    dialog.style.top = position.y + 'px';
+    dialog.dataset.positioned = '';
+  }
+
+  title.addEventListener('pointerdown', event => {
+    if (!dialog.open || event.button !== 0 || event.pointerType === 'touch' || drag) return;
+    const {left, top} = dialog.getBoundingClientRect();
+    drag = {id:event.pointerId, x:event.clientX - left, y:event.clientY - top};
+    event.preventDefault();
+  });
+  window.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    if (!(event.buttons & 1)) {
+      drag = undefined;
+      return;
+    }
+    place(event.clientX - drag.x, event.clientY - drag.y);
+  });
+  function stopDrag(event) {
+    if (drag?.id === event.pointerId) drag = undefined;
+  }
+  window.addEventListener('pointerup', stopDrag);
+  window.addEventListener('pointercancel', stopDrag);
+  window.addEventListener('blur', () => { drag = undefined; });
+
+  const keepOnScreen = () => {
+    if (dialog.open && position) place(position.x, position.y);
+  };
+  window.addEventListener('resize', keepOnScreen);
+  new ResizeObserver(keepOnScreen).observe(dialog);
+  dialog.addEventListener('close', () => {
+    drag = position = undefined;
+    delete dialog.dataset.positioned;
+    dialog.style.removeProperty('left');
+    dialog.style.removeProperty('top');
+  });
+}
+
 export function initWordQuestions($) {
   const dialog = $('wordQuestionDialog');
+  enableQuestionDrag(dialog, $('wordQuestionTitle'));
   const pair = $('wordQuestionPair');
   const form = $('wordQuestionForm');
   const prompt = $('wordQuestionPrompt');

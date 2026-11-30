@@ -46,13 +46,16 @@ export function setupStudyStats({$, getLogs, getRounds, openRepeated}) {
     $('studyRepeated').textContent = `查看反复错词本（${repeated.length}） →`;
     $('studyCalendar').innerHTML = calendarDays(month).map(key => {
       if (!key) return '<span aria-hidden="true"></span>';
-      const count = daily.get(key)?.practiced ?? 0;
+      const entry = daily.get(key);
+      const count = entry?.practiced ?? 0;
+      const duration = entry?.milliseconds ? formatStudyTime(entry.milliseconds) : '';
+      const badge = count ? count + ' 词' : duration;
       const day = Number(key.slice(8));
       if (key > today) return `<span class="heatFuture" aria-hidden="true">${day}</span>`;
-      const label = `${dateTitle(key)}，练习 ${count} 个词`;
+      const label = `${dateTitle(key)}，练习 ${count} 个词` + (duration ? `，有效学习 ${duration}` : '');
       return `<button type="button" class="heatCell heat${heatLevel(count)}" data-day="${key}"
         aria-label="${label}" aria-pressed="${key === selected}" title="${label}">
-        <span>${day}</span>${count ? `<span class="heatCount">${count} 词</span>` : ''}</button>`;
+        <span>${day}</span>${badge ? `<span class="heatCount">${badge}</span>` : ''}</button>`;
     }).join('');
   }
 

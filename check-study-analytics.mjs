@@ -1,3 +1,4 @@
+import {mergePendingPracticeActivity, PRACTICE_ACTIVITY_PREFIX} from './dist/study-activity.mjs';
 import assert from 'node:assert/strict';
 import {calendarDays, formatStudyTime, heatLevel, shiftMonth, studyTimeHeatLevel, summarizeStudy} from './dist/study-analytics.mjs';
 
@@ -61,4 +62,27 @@ assert.equal(logged.get('2026-11-18').milliseconds,100000);
 assert.deepEqual(logged.get('2026-11-18').hourlyMs,expectedHours({7:10000,8:90000}));
 assert.equal(logged.get('2026-11-19').practiced,0);
 assert.equal(logged.get('2026-11-19').milliseconds,120000);
-console.log('PASS: historical counts, daily word deduplication, overlapping and cross-midnight timing, and repeated errors.');
+const rounds = [];
+const entries = new Map(['listening','reading','writing','translation','exam'].map((module, i) => {
+  const start = time(19, '09:00:00') + i * 60000;
+  const at = start + 60000;
+  return [PRACTICE_ACTIVITY_PREFIX + [module, start, at].join(':'),
+    JSON.stringify({mode: 'study-activity', module, start, at})];
+}));
+const storage = {
+  get length() { return entries.size; },
+  key: i => [...entries.keys()][i],
+  getItem: key => entries.get(key),
+  removeItem: key => entries.delete(key)
+};
+assert.equal(mergePendingPracticeActivity(rounds, () => false, storage), false);
+assert.equal(entries.size, 5);
+assert.equal(rounds.length, 0);
+assert.equal(mergePendingPracticeActivity(rounds, () => true, storage), true);
+assert.equal(entries.size, 0);
+assert.equal(mergePendingPracticeActivity(rounds, () => true, storage), false);
+const practiceDay = summarizeStudy([], time(19, '09:06:00'), rounds).daily.get('2026-11-19');
+assert.equal(practiceDay.practiced, 0);
+assert.equal(practiceDay.milliseconds, 300000);
+assert.deepEqual(practiceDay.hourlyMs, expectedHours({9:300000}));
+console.log('PASS: additional practice modules, historical counts, daily word deduplication, overlapping and cross-midnight timing, and repeated errors.');

@@ -98,7 +98,7 @@ async function readOptions() {
   }
 }
 
-export function mountListening(exercise) {
+export function mountListening(exercise, markActivity = () => {}) {
   const add = (parent, tag, text = '') => {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -193,6 +193,9 @@ export function mountListening(exercise) {
     updatePlayer();
   });
   for (const event of ['timeupdate','play','pause','ended']) audio.addEventListener(event, updatePlayer);
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.paused && !audio.seeking && !audio.ended) markActivity();
+  });
   window.addEventListener('pagehide', () => audio.pause());
   audio.addEventListener('error', () => {
     playback.textContent = '本段录音暂时无法加载，可打开音频来源。';

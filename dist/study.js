@@ -3,12 +3,13 @@ import {filterMistakes} from './mistake-filters.mjs?v=27';
 import {attachRelations,attachSynonymSenses} from './word-contrasts.mjs?v=12';
 import {BASE_KEY,LEARN_KEY,DAY,dayKey,gradeBaseline,emptyDB,newMemory,syncBaseline,isWeak,isStable,recordReview,selectWords,validateBackup} from './learning-core.mjs?v=32';
 import {migrateThree,passedToday,weakThree,selectThreeWords,mergeWordDecks,selectPassedWords,previouslyPassed,markWordEasy,reviewDueTime,REVIEW_INTERVALS,EASY_REVIEW_DAYS} from './learning-core.mjs?v=32';
-import {initThreeUI,reconcilePausedCard} from './three-round-ui.mjs?v=54';
+import {initThreeUI,reconcilePausedCard} from './three-round-ui.mjs?v=56';
 import {setupSyncUI} from './sync-ui.mjs?v=30';
 import {summarizeStudy} from './study-analytics.mjs?v=43';
-import {setupStudyStats} from './study-stats-ui.mjs?v=43';
+import {setupStudyStats} from './study-stats-ui.mjs?v=44';
 import {setupContextQuiz} from './context-quiz-ui.mjs?v=45';
-import {STUDY_ACTIVITY, trackStudyActivity} from './study-activity.mjs?v=42';
+import {STUDY_ACTIVITY, PRACTICE_ACTIVITY_PREFIX, mergePendingPracticeActivity, trackStudyActivity} from './study-activity.mjs?v=43';
+import {createWordPronunciation} from './word-pronunciation.mjs?v=47';
 import {studyLogWithQuizzes} from './context-quiz.mjs?v=41';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let deck=[],optionPositions={},baseline=null,db=emptyDB(),sync=null,quiz=null;
@@ -17,7 +18,10 @@ let pendingInitialView = initialParams.get('view');
 try{baseline=JSON.parse(localStorage.getItem(BASE_KEY));const saved=JSON.parse(localStorage.getItem(LEARN_KEY));if([2,3].includes(saved?.version)&&saved.type==='cet6-learning')db=saved;}catch{}
 function message(s=''){$('message').textContent=s;}
 function save(notifySync=true){try{localStorage.setItem(LEARN_KEY,JSON.stringify(db));$('saved').textContent='已保存 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});if(notifySync)sync?.changed();}catch{message('浏览器无法保存，请立即导出学习记录备份。');}}
+const libraryPronunciation=createWordPronunciation();
+window.addEventListener('pagehide',libraryPronunciation.stop);
 function view(name) {
+ if (name !== 'words') libraryPronunciation.stop();
  pendingInitialView = null;
  if (!['training','contextQuiz','words'].includes(name)) studyActivity.pause();
  const openingTraining = name === 'training' && $('training').hidden;
@@ -91,7 +95,22 @@ for(const id of ['training','words','contextQuiz','siteSettings','syncDialog']){
  if(node)studyActivityObserver.observe(node,{attributes:true,attributeFilter:['hidden','open']});
 }
 studyActivityObserver.observe($('quizPanel'),{childList:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('analytics').hidden)studyStats.render();});
+function collectPracticeActivity() {
+ if (document.hidden || !document.hasFocus()) return;
+ db.rounds??=[];
+ if (mergePendingPracticeActivity(db.rounds,save) && !$('analytics').hidden) studyStats.render();
+}
+window.addEventListener('focus',collectPracticeActivity);
+window.addEventListener('pageshow',collectPracticeActivity);
+window.addEventListener('storage',event=>{
+ if (event.key?.startsWith(PRACTICE_ACTIVITY_PREFIX)) collectPracticeActivity();
+});
+document.addEventListener('visibilitychange',()=>{
+ if (document.hidden) return;
+ collectPracticeActivity();
+ if (!$('analytics').hidden) studyStats.render();
+});
+collectPracticeActivity();
 function renderHome(){
  const now=Date.now(),memories=deck.map(({word})=>db.memories[word]).filter(Boolean);
  const due=selectThreeWords(deck,db,'due',deck.length,now).length;
@@ -139,17 +158,33 @@ function renderWords(){
   const timing=previouslyPassed(m)?' · 复习间隔 '+(m.easy?EASY_REVIEW_DAYS:REVIEW_INTERVALS[m.reviewLevel||0])+' 天':'';
   const dueText=m?.due?' · 下次 '+new Date(m.due).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
   const easyButton=showEasyButton?'<button type="button" data-library-easy aria-pressed="'+Boolean(m?.easy)+'">'+(m?.easy?'取消简单':'标记简单')+'</button>':'';
+  const audioButtons=repeated?[
+   ['en-GB','英音'],['en-US','美音']
+  ].map(([accent,label])=>'<button type="button" data-library-accent="'+accent+'" aria-label="播放 '+esc(w.word)+' 的'+label+'">'+label+'</button>').join(''):'';
   return '<article class="wordCard" data-library-word="'+esc(w.word)+'"><div class="wordTop"><strong>'+esc(w.word)+'</strong><span>'+status+' · '+esc(w.source)+'</span>'+
-   '<div class="wordActions">'+easyButton+'<button type="button" data-toggle>'+(m?.manualWeak?'取消手动收藏':'手动收藏')+'</button></div></div>'+
-   missText+'<p class="meaning">'+esc(w.meaning)+'</p><p class="example">'+esc(w.example)+'</p><p>'+
+   '<div class="wordActions">'+audioButtons+easyButton+'<button type="button" data-toggle>'+(m?.manualWeak?'取消手动收藏':'手动收藏')+'</button></div></div>'+
+   (repeated?'<p class="fine" data-library-audio-status role="status" hidden></p>':'')+missText+'<p class="meaning">'+esc(w.meaning)+'</p><p class="example">'+esc(w.example)+'</p><p>'+
    esc(w.translation)+'</p><p>'+esc(w.collocation)+'</p><small>练习 '+(m?.attempts||0)+' 次 · 三轮通过 '+
    (m?.passDays?.length||0)+' 个日期'+timing+dueText+'</small></article>';
  }).join(''):'<div class="panel"><p>'+(repeated&&!pool.length?'累计答错两次的词会出现在这里。':easy&&!search?'还没有熟练词。在词汇训练中点「简单」即可加入。':'暂无符合筛选的词。')+'</p></div>';
 }
 $('wordList').addEventListener('click', event => {
- const button=event.target.closest('button[data-toggle],button[data-library-easy]');
+ const button=event.target.closest('button[data-toggle],button[data-library-easy],button[data-library-accent]');
  if(!button)return;
- const word=button.closest('[data-library-word]').dataset.libraryWord;
+ const wordCard=button.closest('[data-library-word]');
+ const word=wordCard.dataset.libraryWord;
+ if(button.dataset.libraryAccent){
+  const status=wordCard.querySelector('[data-library-audio-status]');
+  status.hidden=true;
+  status.textContent='';
+  const announce=text=>{status.hidden=false;status.textContent=text;};
+  libraryPronunciation.play(word,{
+   accent:button.dataset.libraryAccent,
+   onMuted:()=>announce('词汇读音音量为 0，可在设置里调高。'),
+   onFailure:()=>announce('单词读音未能播放，请重试。')
+  });
+  return;
+ }
  const m=db.memories[word]||newMemory();
  const marking=button.hasAttribute('data-library-easy');
  if(!marking){

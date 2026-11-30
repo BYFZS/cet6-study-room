@@ -1,10 +1,11 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const store=new Map(),nodes=new Map();
 function el(){return {hidden:false,disabled:false,value:'',textContent:'',innerHTML:'',style:{},dataset:{},classList:{toggle(){}},append(){},replaceChildren(){},setAttribute(){},addEventListener(){},querySelector(){return el()},querySelectorAll(){return []},getBoundingClientRect(){return {left:0,top:0,width:1000}},showModal(){this.open=true},close(){this.open=false}}}
-const document={getElementById:k=>{if(!nodes.has(k))nodes.set(k,el());return nodes.get(k)},createElement:el,createElementNS:el,querySelectorAll:()=>[],addEventListener(){}};
-class Audio{constructor(){this.duration=1557.92;this.paused=true}pause(){this.paused=true}play(){this.paused=false;return Promise.resolve()}}
+const document={hasFocus:()=>false,getElementById:k=>{if(!nodes.has(k))nodes.set(k,el());return nodes.get(k)},createElement:el,createElementNS:el,querySelectorAll:()=>[],addEventListener(){}};
+class Audio{addEventListener(){}constructor(){this.duration=1557.92;this.paused=true}pause(){this.paused=true}play(){this.paused=false;return Promise.resolve()}}
 const context=vm.createContext({console,document,Audio,Blob,URL,Date,Math,JSON,Promise,setTimeout:()=>0,clearTimeout(){},setInterval(){},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},window:{addEventListener(){},open(){}},pdfjs:{GlobalWorkerOptions:{}}});
-let code=fs.readFileSync('dist/app.js','utf8').replace(/^\uFEFF?import[^\n]*\n/,'').replace(/loadResources\(\);\s*$/,'');
+vm.runInContext(fs.readFileSync('dist/study-activity.mjs','utf8').replace(/^export /gm,''),context);
+let code=fs.readFileSync('dist/app.js','utf8').replace(/^\uFEFF?import[^\n]*\n/gm,'').replace(/loadResources\(\);\s*$/,'');
 vm.runInContext(code,context);
 vm.runInContext(`
  if(answers.length!==55)throw Error('Key length');

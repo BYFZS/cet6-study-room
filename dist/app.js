@@ -1,3 +1,4 @@
+import {trackPracticeActivity} from './study-activity.mjs?v=43';
 import * as pdfjs from './vendor/pdf.mjs';
 pdfjs.GlobalWorkerOptions.workerSrc='./vendor/pdf.worker.mjs';
 const BASE='https://www.cettong.cn/library/cet6/2025_06_1/';
@@ -15,11 +16,23 @@ $('zoomIn').onclick=()=>{zoom=Math.min(250,zoom+25);$('pageWrap').style.width=zo
 $('zoomOut').onclick=()=>{zoom=Math.max(100,zoom-25);$('pageWrap').style.width=zoom+'%'};
 let pdf, audioURL, page=1, tool='hand', renderTask, renderSeq=0, stroke=null, sampleTimer, busy=false;
 const audio=new Audio();audio.preload='auto';
+const examActivity=trackPracticeActivity('exam',()=>!$('siteSettings')?.open&&
+  (!$('exam').hidden||!$('results').hidden));
+audio.addEventListener('timeupdate',()=>{
+ if(state.status==='active'&&state.stage===1&&!audio.paused&&!audio.seeking&&!audio.ended)examActivity.markActivity();
+});
+$('results').addEventListener('timeupdate',event=>{
+ const player=event.target;
+ if(!player.paused&&!player.seeking&&!player.ended)examActivity.markActivity();
+},true);
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,3500)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='已自动保存 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}catch{$('saveStatus').textContent='浏览器保存失败，请立即导出答卷';toast('保存空间不足，请用右上角导出答卷备份。')}}
 function exportState(){const data={...state,exportedAt:new Date().toISOString(),resources:{paper:PDF,audio:AUDIO,solution:state.status==='submitted'?SOLUTION:undefined}};const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='CET6-摸底答卷-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 $('export').onclick=exportState;
-function show(view){['welcome','exam','results'].forEach(x=>$(x).hidden=x!==view)}
+function show(view){
+ ['welcome','exam','results'].forEach(x=>$(x).hidden=x!==view);
+ examActivity.refresh();
+}
 async function loadResources(){
  $('resourceStatus').textContent='正在加载完整试卷与原始听力，请稍候…';$('retry').hidden=true;
  try{const out=await Promise.all([pdfjs.getDocument({url:PDF}).promise,fetch(AUDIO).then(r=>{if(!r.ok)throw Error('音频响应 '+r.status);return r.blob()})]);pdf=out[0];if(pdf.numPages<8)throw Error('试卷页数不完整');if(out[1].size<1000000)throw Error('听力文件不完整');audioURL=URL.createObjectURL(new Blob([out[1]],{type:'audio/mp4'}));audio.src=audioURL;await new Promise((ok,fail)=>{if(audio.readyState>=1)return ok();audio.onloadedmetadata=ok;audio.onerror=()=>fail(Error('浏览器无法读取音频'));setTimeout(()=>fail(Error('音频元数据读取超时')),15000)});$('resourceStatus').textContent='✓ 试卷8页已就绪 · 原始听力 '+Math.floor(audio.duration/60)+':'+String(Math.floor(audio.duration%60)).padStart(2,'0')+' · 原卷末尾答案页不在考试中展示';$('sample').disabled=false;checkStart();if(state.status==='active'){showExam();if(state.stage===1&&!state.audioEnded){$('recoverAudio').hidden=false;$('audioStatus').textContent='刷新后请继续播放，录音位置已保存';}}}catch(e){$('resourceStatus').textContent='资料加载失败：'+e.message+'。请检查网络后重试。';$('retry').hidden=false;}

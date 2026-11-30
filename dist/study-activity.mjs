@@ -59,5 +59,61 @@ export function trackStudyActivity({isStudying, record}) {
   window.addEventListener('blur', pause);
   window.addEventListener('pageshow', refresh);
   window.addEventListener('pagehide', pause);
-  return {refresh, pause};
+  return {refresh, pause, markActivity: interact};
+}
+
+export const PRACTICE_ACTIVITY_PREFIX = 'cet6-activity-pending:';
+const PRACTICE_MODULES = new Set(['listening', 'reading', 'writing', 'translation', 'exam']);
+
+export function trackPracticeActivity(module, isStudying) {
+  const activity = trackStudyActivity({
+    isStudying,
+    record(start, at) {
+      // Stage each interval separately so other pages can keep saving their own progress.
+      const key = PRACTICE_ACTIVITY_PREFIX + [module, start, at].join(':');
+      try {
+        localStorage.setItem(key, JSON.stringify({mode: STUDY_ACTIVITY, module, start, at}));
+      } catch {
+        // Storage may be unavailable in this browsing context.
+      }
+    }
+  });
+  activity.refresh();
+  return activity;
+}
+
+export function mergePendingPracticeActivity(rounds, persist, storage = localStorage) {
+  const pending = [];
+  try {
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (!key?.startsWith(PRACTICE_ACTIVITY_PREFIX)) continue;
+      try {
+        const item = JSON.parse(storage.getItem(key));
+        if (item?.mode === STUDY_ACTIVITY && PRACTICE_MODULES.has(item.module) &&
+            Number.isFinite(item.start) && Number.isFinite(item.at) &&
+            item.start > 0 && item.at > item.start) pending.push([key, item]);
+      } catch {
+        // Ignore malformed entries and continue with the rest of the queue.
+      }
+    }
+  } catch {
+    return false;
+  }
+  if (!pending.length) return false;
+
+  const seen = new Set(rounds.filter(item => item?.mode === STUDY_ACTIVITY && item.module)
+    .map(item => [item.module, item.start, item.at].join(':')));
+  const added = pending.map(([, item]) => item)
+    .filter(item => !seen.has([item.module, item.start, item.at].join(':')));
+  const previousLength = rounds.length;
+  rounds.push(...added);
+  if (added.length && !persist()) {
+    rounds.length = previousLength;
+    return false;
+  }
+  for (const [key] of pending) {
+    try { storage.removeItem(key); } catch {}
+  }
+  return added.length > 0;
 }

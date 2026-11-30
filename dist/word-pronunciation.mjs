@@ -60,7 +60,7 @@ export function createWordPronunciation() {
     }
     try {
       const directory=example?'./example-audio/':'./pronunciation/';
-      const revision = !example && accent === 'en-GB' ? '?v=2' : '?v=1';
+      const revision = !example && accent === 'en-GB' ? '?v=3' : '?v=1';
       const url = new URL(directory + accent + '/' + encodeURIComponent(pronunciationFilename(word)) + revision, import.meta.url);
       // Only one short clip is fetched per play: a desktop browser need not have a voice installed.
       const clip = request.clip = new window.Audio(url.href);
