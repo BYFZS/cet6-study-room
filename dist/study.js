@@ -1,9 +1,9 @@
-import {wordNoteFields} from './feedback-notes.mjs?v=39';
+import {wordNoteFields} from './feedback-notes.mjs?v=40';
 import {filterMistakes} from './mistake-filters.mjs?v=27';
-import {attachRelations,attachSynonymSenses} from './word-contrasts.mjs?v=11';
+import {attachRelations,attachSynonymSenses} from './word-contrasts.mjs?v=12';
 import {BASE_KEY,LEARN_KEY,DAY,dayKey,gradeBaseline,emptyDB,newMemory,syncBaseline,isWeak,isStable,recordReview,selectWords,validateBackup} from './learning-core.mjs?v=32';
 import {migrateThree,passedToday,weakThree,selectThreeWords,mergeWordDecks,selectPassedWords,previouslyPassed,markWordEasy,reviewDueTime,REVIEW_INTERVALS,EASY_REVIEW_DAYS} from './learning-core.mjs?v=32';
-import {initThreeUI,reconcilePausedCard} from './three-round-ui.mjs?v=53';
+import {initThreeUI,reconcilePausedCard} from './three-round-ui.mjs?v=54';
 import {setupSyncUI} from './sync-ui.mjs?v=30';
 import {summarizeStudy} from './study-analytics.mjs?v=43';
 import {setupStudyStats} from './study-stats-ui.mjs?v=43';
@@ -189,11 +189,11 @@ const loadStudyFiles = paths => Promise.all(paths.map(async path => {
 }));
 try {
  const [responses, relations, details] = await Promise.all([
-  loadStudyFiles(['base-words.json?v=2','paper-words.json?v=2','paper-extra-reading.json?v=2','paper-extra-mixed.json?v=2','paper-writing-translation.json?v=2']),
-  loadStudyFiles(['word-relations-a.json?v=20','word-relations-b.json?v=2','synonym-senses-priority.json?v=11','synonym-senses-general.json?v=11','synonym-senses-usage.json?v=12']),
+  loadStudyFiles(['base-words.json?v=2','paper-words.json?v=2','paper-extra-reading.json?v=3','paper-extra-mixed.json?v=2','paper-writing-translation.json?v=2']),
+  loadStudyFiles(['word-relations-a.json?v=21','word-relations-b.json?v=3','synonym-senses-priority.json?v=11','synonym-senses-general.json?v=11','synonym-senses-usage.json?v=12']),
   loadStudyFiles(['context-hints-a.json?v=12','context-hints-b.json?v=12','context-combinations.json?v=12',
-   'word-parts-prefixes.json?v=27','word-parts-roots.json?v=27','word-pos-a.json?v=13','word-pos-b.json?v=13',
-   'word-families.json?v=28','word-phrase-notes.json?v=28','word-pos-glosses.json?v=13','distractor-pos.json?v=13','word-syllables.json?v=13'])
+   'word-parts-prefixes.json?v=27','word-parts-roots.json?v=27','word-pos-a.json?v=13','word-pos-b.json?v=14',
+   'word-families.json?v=29','word-phrase-notes.json?v=29','word-pos-glosses.json?v=13','distractor-pos.json?v=13','word-syllables.json?v=13'])
  ]);
  const [hintA,hintB,combinations,prefixes,roots,posA,posB,families,phrases,glosses,distractorPos,syllables] = details;
  deck=attachSynonymSenses(attachRelations(mergeWordDecks(responses),...relations.slice(0,2)),...relations.slice(2));

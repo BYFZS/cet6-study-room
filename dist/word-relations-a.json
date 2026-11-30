@@ -484,5 +484,131 @@
       }
     ],
     "confusables": []
+  },
+  "acute": {
+    "synonyms": [
+      {
+        "word": "severe",
+        "meaning": "严重的"
+      }
+    ],
+    "confusables": []
+  },
+  "fill the gap": {
+    "synonyms": [
+      {
+        "word": "make up for what is missing",
+        "meaning": "补上不足的部分"
+      }
+    ],
+    "confusables": []
+  },
+  "supervision": {
+    "synonyms": [
+      {
+        "word": "watching over",
+        "meaning": "看管；监督"
+      }
+    ],
+    "confusables": []
+  },
+  "yield": {
+    "synonyms": [
+      {
+        "word": "produce",
+        "meaning": "产生"
+      }
+    ],
+    "confusables": []
+  },
+  "compromise on": {
+    "synonyms": [
+      {
+        "word": "give way on",
+        "meaning": "在……上让步"
+      }
+    ],
+    "confusables": []
+  },
+  "deliver": {
+    "synonyms": [
+      {
+        "word": "bring",
+        "meaning": "送来"
+      }
+    ],
+    "confusables": []
+  },
+  "deploy": {
+    "synonyms": [
+      {
+        "word": "put into use",
+        "meaning": "投入使用"
+      }
+    ],
+    "confusables": []
+  },
+  "demand": {
+    "synonyms": [
+      {
+        "word": "need for",
+        "meaning": "对……的需要"
+      }
+    ],
+    "confusables": []
+  },
+  "domestic": {
+    "synonyms": [
+      {
+        "word": "within the country",
+        "meaning": "在本国范围内"
+      }
+    ],
+    "confusables": []
+  },
+  "safeguard": {
+    "synonyms": [
+      {
+        "word": "protection",
+        "meaning": "防护措施"
+      }
+    ],
+    "confusables": []
+  },
+  "ultimately": {
+    "synonyms": [
+      {
+        "word": "in the end",
+        "meaning": "最终"
+      }
+    ],
+    "confusables": []
+  },
+  "factor in": {
+    "synonyms": [
+      {
+        "word": "take into account",
+        "meaning": "考虑到"
+      }
+    ],
+    "confusables": []
+  },
+  "so far": {
+    "synonyms": [
+      {
+        "word": "up to now",
+        "meaning": "到现在为止"
+      }
+    ],
+    "confusables": []
+  },
+  "predict": {
+    "synonyms": [
+      {
+        "word": "say what is likely to happen",
+        "meaning": "说出可能发生的事"
+      }
+    ],
+    "confusables": []
   }
 }

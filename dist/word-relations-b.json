@@ -484,5 +484,133 @@
       }
     ],
     "confusables": []
+  },
+  "shortage of": {
+    "synonyms": [
+      {
+        "word": "lack of",
+        "meaning": "缺少"
+      }
+    ],
+    "confusables": []
+  },
+  "oversight": {
+    "synonyms": [
+      {
+        "word": "supervision",
+        "meaning": "监督",
+        "note": "如果指疏忽，则可用 a mistake instead"
+      }
+    ],
+    "confusables": []
+  },
+  "deficit": {
+    "synonyms": [
+      {
+        "word": "shortfall",
+        "meaning": "缺口"
+      }
+    ],
+    "confusables": []
+  },
+  "appeal": {
+    "synonyms": [
+      {
+        "word": "attraction",
+        "meaning": "吸引力"
+      }
+    ],
+    "confusables": []
+  },
+  "consistency": {
+    "synonyms": [
+      {
+        "word": "keeping things the same",
+        "meaning": "保持一致"
+      }
+    ],
+    "confusables": []
+  },
+  "delivery": {
+    "synonyms": [
+      {
+        "word": "bringing goods to someone",
+        "meaning": "把货物送给收件人"
+      }
+    ],
+    "confusables": []
+  },
+  "redeploy": {
+    "synonyms": [
+      {
+        "word": "move staff to other work",
+        "meaning": "把员工调到其他工作"
+      }
+    ],
+    "confusables": []
+  },
+  "distribute": {
+    "synonyms": [
+      {
+        "word": "hand out",
+        "meaning": "分发"
+      }
+    ],
+    "confusables": []
+  },
+  "plausible": {
+    "synonyms": [
+      {
+        "word": "seems reasonable",
+        "meaning": "似乎说得通"
+      }
+    ],
+    "confusables": []
+  },
+  "subtle": {
+    "synonyms": [
+      {
+        "word": "hard to notice",
+        "meaning": "不易察觉的"
+      }
+    ],
+    "confusables": []
+  },
+  "apart from": {
+    "synonyms": [
+      {
+        "word": "except for",
+        "meaning": "排除某项时"
+      }
+    ],
+    "confusables": []
+  },
+  "in terms of": {
+    "synonyms": [
+      {
+        "word": "as for",
+        "meaning": "至于",
+        "note": "引出要讨论的一方面"
+      }
+    ],
+    "confusables": []
+  },
+  "complaint": {
+    "synonyms": [
+      {
+        "word": "a report of a problem",
+        "meaning": "反映问题的投诉"
+      }
+    ],
+    "confusables": []
+  },
+  "ship": {
+    "synonyms": [
+      {
+        "word": "send goods",
+        "meaning": "发货；运送"
+      }
+    ],
+    "confusables": []
   }
 }

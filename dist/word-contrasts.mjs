@@ -1,4 +1,4 @@
-import {simpleEquivalents} from './simple-equivalents.mjs?v=1';
+import {simpleEquivalents} from './simple-equivalents.mjs?v=2';
 import {normalize} from './learning-core.mjs?v=6';
 const overrides={
  likely:{synonyms:[{word:'probable',meaning:'很可能的'}],confusables:[{word:'like',meaning:'喜欢；像',note:'like表示喜欢或像，likely表示可能。'},{word:'unlikely',meaning:'不太可能的',note:'un-使意思转为否定。'},{word:'lively',meaning:'活泼的；生动的',note:'注意likely与lively的拼写。'}],note:'likely可作形容词或副词；probable通常作形容词。'},

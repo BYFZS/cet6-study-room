@@ -2690,5 +2690,466 @@
         "珍惜友谊"
       ]
     ]
+  },
+  "acute": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "acute",
+        "meaning": "严重的；急性的；敏锐的"
+      }
+    ],
+    "examples": [
+      [
+        "an acute shortage of qualified staff",
+        "合格员工严重短缺"
+      ]
+    ],
+    "note": "本题 an acute shortage of 对应原文 a severe shortage of，都表示严重短缺。"
+  },
+  "shortage of": {
+    "heading": "短语构成",
+    "parts": [
+      {
+        "form": "shortage",
+        "meaning": "短缺，不够用"
+      },
+      {
+        "form": "of",
+        "meaning": "引出短缺的东西"
+      }
+    ],
+    "examples": [
+      [
+        "a severe shortage of skilled chefs",
+        "熟练厨师严重短缺"
+      ]
+    ],
+    "note": "本题 an acute shortage of 对应原文 a severe shortage of。注意 of 后面是短缺的对象。"
+  },
+  "fill the gap": {
+    "heading": "短语构成",
+    "parts": [
+      {
+        "form": "fill",
+        "meaning": "填满、补上"
+      },
+      {
+        "form": "gap",
+        "meaning": "缺口、空缺"
+      }
+    ],
+    "examples": [
+      [
+        "fill the gap in staffing",
+        "填补人员缺口"
+      ]
+    ],
+    "note": "题干 fill the gap 对应原文 bridge that gap，都是填补人手缺口。"
+  },
+  "oversight": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "oversight",
+        "meaning": "监督；监管；疏忽"
+      }
+    ],
+    "examples": [
+      [
+        "with minimal human oversight",
+        "仅需少量人工监督"
+      ]
+    ],
+    "note": "本题 minimal human oversight 对应 little human supervision。an oversight 也可以指一次疏忽。"
+  },
+  "supervision": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "supervision",
+        "meaning": "监督；指导；监管"
+      }
+    ],
+    "examples": [
+      [
+        "under close supervision",
+        "在严密监督下"
+      ]
+    ],
+    "note": "题干 little human supervision 对应 minimal human oversight，表示只需要很少的人工监督。"
+  },
+  "deficit": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "deficit",
+        "meaning": "缺口；赤字；不足"
+      }
+    ],
+    "examples": [
+      [
+        "a staffing deficit",
+        "人员缺口"
+      ]
+    ],
+    "note": "文中说人手缺口，专业语境也可指预算赤字（budget deficit）。"
+  },
+  "yield": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "yield",
+        "meaning": "产生；带来；让步"
+      }
+    ],
+    "examples": [
+      [
+        "yield good results",
+        "带来良好的结果"
+      ]
+    ],
+    "note": "文中说自助点餐让订单增长。yield a result 可用 produce a result 表达。"
+  },
+  "appeal": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "appeal",
+        "meaning": "吸引力；呼吁；上诉"
+      }
+    ],
+    "examples": [
+      [
+        "the appeal of the technology",
+        "这项技术的吸引力"
+      ]
+    ]
+  },
+  "compromise on": {
+    "heading": "短语构成",
+    "parts": [
+      {
+        "form": "compromise",
+        "meaning": "妥协、让步"
+      },
+      {
+        "form": "on",
+        "meaning": "引出作出让步的方面"
+      }
+    ],
+    "examples": [
+      [
+        "compromise on quality",
+        "在质量上妥协"
+      ]
+    ]
+  },
+  "consistency": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "consistency",
+        "meaning": "一致性；稳定性；稠度"
+      }
+    ],
+    "examples": [
+      [
+        "consistency in service",
+        "服务的一致性"
+      ]
+    ]
+  },
+  "deliver": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "deliver",
+        "meaning": "送达；交付；发表"
+      }
+    ],
+    "examples": [
+      [
+        "deliver meals to homes",
+        "把餐食送到住户家"
+      ]
+    ]
+  },
+  "delivery": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "delivery",
+        "meaning": "送货；配送；交付"
+      }
+    ],
+    "examples": [
+      [
+        "same-day delivery",
+        "当日送达"
+      ]
+    ]
+  },
+  "deploy": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "deploy",
+        "meaning": "部署；调配；投入使用"
+      }
+    ],
+    "examples": [
+      [
+        "deploy robots in warehouses",
+        "在仓库部署机器人"
+      ]
+    ]
+  },
+  "redeploy": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "redeploy",
+        "meaning": "重新调配；重新部署"
+      }
+    ],
+    "examples": [
+      [
+        "redeploy staff to other roles",
+        "把员工调往其他岗位"
+      ]
+    ]
+  },
+  "demand": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "demand",
+        "meaning": "需求；要求"
+      }
+    ],
+    "examples": [
+      [
+        "rising demand for delivery",
+        "不断增长的配送需求"
+      ]
+    ]
+  },
+  "distribute": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "distribute",
+        "meaning": "分发；分配；配送"
+      }
+    ],
+    "examples": [
+      [
+        "distribute supplies to schools",
+        "向学校分发物资"
+      ]
+    ]
+  },
+  "domestic": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "domestic",
+        "meaning": "国内的；家用的；家庭的"
+      }
+    ],
+    "examples": [
+      [
+        "designed for domestic use",
+        "为家用而设计"
+      ]
+    ],
+    "note": "文中是 domestic use（家用），而 domestic flight 则是国内航班。"
+  },
+  "plausible": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "plausible",
+        "meaning": "看似合理的；貌似可信的"
+      }
+    ],
+    "examples": [
+      [
+        "a plausible explanation",
+        "一个听起来合理的解释"
+      ]
+    ]
+  },
+  "safeguard": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "safeguard",
+        "meaning": "保障措施；防护措施"
+      }
+    ],
+    "examples": [
+      [
+        "safeguards for workers",
+        "保障员工的措施"
+      ]
+    ]
+  },
+  "subtle": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "subtle",
+        "meaning": "细微的；不易察觉的；微妙的"
+      }
+    ],
+    "examples": [
+      [
+        "a subtle difference",
+        "细微的差别"
+      ]
+    ]
+  },
+  "ultimately": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "ultimately",
+        "meaning": "最终；归根结底"
+      }
+    ],
+    "examples": [
+      [
+        "ultimately depend on demand",
+        "最终取决于需求"
+      ]
+    ]
+  },
+  "apart from": {
+    "heading": "短语构成",
+    "parts": [
+      {
+        "form": "apart",
+        "meaning": "分开地"
+      },
+      {
+        "form": "from",
+        "meaning": "引出被排除或另加的内容"
+      }
+    ],
+    "examples": [
+      [
+        "apart from the cost",
+        "除了成本之外"
+      ]
+    ],
+    "note": "可以表示排除，也可以表示除此之外还有。看后文是在排除一项还是补充一项。"
+  },
+  "factor in": {
+    "heading": "短语构成",
+    "parts": [
+      {
+        "form": "factor",
+        "meaning": "需要考虑的因素"
+      },
+      {
+        "form": "in",
+        "meaning": "表示把某因素算进去"
+      }
+    ],
+    "examples": [
+      [
+        "factor in delivery costs",
+        "把配送成本考虑进去"
+      ]
+    ]
+  },
+  "in terms of": {
+    "heading": "短语构成",
+    "parts": [
+      {
+        "form": "in",
+        "meaning": "在某方面"
+      },
+      {
+        "form": "terms",
+        "meaning": "方面、角度"
+      },
+      {
+        "form": "of",
+        "meaning": "引出所讨论的方面"
+      }
+    ],
+    "examples": [
+      [
+        "in terms of cost",
+        "就成本而言"
+      ]
+    ]
+  },
+  "so far": {
+    "heading": "短语构成",
+    "parts": [
+      {
+        "form": "so",
+        "meaning": "这么、到此"
+      },
+      {
+        "form": "far",
+        "meaning": "引申为时间走了多远"
+      }
+    ],
+    "examples": [
+      [
+        "good results so far",
+        "到目前为止结果不错"
+      ]
+    ]
+  },
+  "complaint": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "complaint",
+        "meaning": "投诉；抱怨"
+      }
+    ],
+    "examples": [
+      [
+        "make a complaint",
+        "提出投诉"
+      ]
+    ]
+  },
+  "predict": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "predict",
+        "meaning": "预测；预料"
+      }
+    ],
+    "examples": [
+      [
+        "predict future demand",
+        "预测未来需求"
+      ]
+    ]
+  },
+  "ship": {
+    "heading": "用法提示",
+    "parts": [
+      {
+        "form": "ship",
+        "meaning": "运送；发货"
+      }
+    ],
+    "examples": [
+      [
+        "ship goods overseas",
+        "把货物运往海外"
+      ]
+    ]
   }
 }

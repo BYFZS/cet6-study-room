@@ -4929,5 +4929,508 @@
     "source": "2025年12月第1套·仔细阅读1（标注词汇）",
     "priority": "paper",
     "evidenceForm": "treasures"
+  },
+  {
+    "word": "acute",
+    "meaning": "严重的；急性的；敏锐的",
+    "aliases": [
+      "严重的",
+      "急性的",
+      "敏锐的",
+      "严重",
+      "严峻的",
+      "急性"
+    ],
+    "example": "The hospital faces an acute shortage of nurses.",
+    "translation": "医院严重缺护士。",
+    "collocation": "an acute shortage of qualified staff = 合格员工严重短缺",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "acute"
+  },
+  {
+    "word": "shortage of",
+    "meaning": "……短缺；缺乏……",
+    "aliases": [
+      "……短缺",
+      "缺乏……",
+      "短缺",
+      "不足",
+      "供不应求",
+      "缺少"
+    ],
+    "example": "A shortage of drivers has delayed the deliveries.",
+    "translation": "司机短缺导致送货延误。",
+    "collocation": "a severe shortage of skilled chefs = 熟练厨师严重短缺",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "shortage of"
+  },
+  {
+    "word": "fill the gap",
+    "meaning": "填补缺口；弥补不足",
+    "aliases": [
+      "填补缺口",
+      "弥补不足",
+      "弥补",
+      "补上空缺"
+    ],
+    "example": "Part-time staff can help fill the gap during the busy season.",
+    "translation": "兼职员工可以在旺季帮忙填补缺口。",
+    "collocation": "fill the gap in staffing = 填补人员缺口",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "gap"
+  },
+  {
+    "word": "oversight",
+    "meaning": "监督；监管；疏忽",
+    "aliases": [
+      "监督",
+      "监管",
+      "疏忽",
+      "监督管理",
+      "监察",
+      "失察",
+      "无意遗漏"
+    ],
+    "example": "The new system can operate with very little human oversight.",
+    "translation": "新系统只需极少的人工监督就能运行。",
+    "collocation": "with minimal human oversight = 仅需少量人工监督",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "oversight"
+  },
+  {
+    "word": "supervision",
+    "meaning": "监督；指导；监管",
+    "aliases": [
+      "监督",
+      "指导",
+      "监管",
+      "监督管理",
+      "督导",
+      "监护"
+    ],
+    "example": "The trainees work under close supervision.",
+    "translation": "实习人员在严密的监督下工作。",
+    "collocation": "under close supervision = 在严密监督下",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "supervision"
+  },
+  {
+    "word": "deficit",
+    "meaning": "缺口；赤字；不足",
+    "aliases": [
+      "缺口",
+      "赤字",
+      "不足",
+      "短缺",
+      "亏空",
+      "亏损"
+    ],
+    "example": "The company reported a staffing deficit in three regions.",
+    "translation": "公司报告说三个地区存在人员缺口。",
+    "collocation": "a staffing deficit = 人员缺口",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "deficit"
+  },
+  {
+    "word": "yield",
+    "meaning": "产生；带来；让步",
+    "aliases": [
+      "产生",
+      "带来",
+      "让步",
+      "产出",
+      "得出",
+      "让行",
+      "屈服"
+    ],
+    "example": "The new approach may yield better results.",
+    "translation": "新办法可能带来更好的结果。",
+    "collocation": "yield good results = 带来良好的结果",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "yielded"
+  },
+  {
+    "word": "appeal",
+    "meaning": "吸引力；呼吁；上诉",
+    "aliases": [
+      "吸引力",
+      "呼吁",
+      "上诉",
+      "魅力",
+      "感召力",
+      "请求"
+    ],
+    "example": "The convenience explains much of the appeal of online shopping.",
+    "translation": "便利性很大程度上解释了网购的吸引力。",
+    "collocation": "the appeal of the technology = 这项技术的吸引力",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "appeal"
+  },
+  {
+    "word": "compromise on",
+    "meaning": "在……上让步；在……上妥协",
+    "aliases": [
+      "在……上让步",
+      "在……上妥协",
+      "妥协",
+      "让步",
+      "折中"
+    ],
+    "example": "Small firms often refuse to compromise on quality.",
+    "translation": "小企业往往拒绝在质量上妥协。",
+    "collocation": "compromise on quality = 在质量上妥协",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "compromise"
+  },
+  {
+    "word": "consistency",
+    "meaning": "一致性；稳定性；稠度",
+    "aliases": [
+      "一致性",
+      "稳定性",
+      "稠度",
+      "一致",
+      "连贯性",
+      "稳定",
+      "浓稠度"
+    ],
+    "example": "The chain aims to maintain consistency across its stores.",
+    "translation": "这家连锁店力求让各家门店保持一致。",
+    "collocation": "consistency in service = 服务的一致性",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "consistency"
+  },
+  {
+    "word": "deliver",
+    "meaning": "送达；交付；发表",
+    "aliases": [
+      "送达",
+      "交付",
+      "发表",
+      "递送",
+      "运送",
+      "投递",
+      "交付成果",
+      "发表演讲"
+    ],
+    "example": "Drivers deliver meals to nearby homes.",
+    "translation": "司机把餐食送达附近的住户家中。",
+    "collocation": "deliver meals to homes = 把餐食送到住户家",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "delivered"
+  },
+  {
+    "word": "delivery",
+    "meaning": "送货；配送；交付",
+    "aliases": [
+      "送货",
+      "配送",
+      "交付",
+      "递送",
+      "运送",
+      "投递",
+      "外送"
+    ],
+    "example": "The store offers free delivery for large orders.",
+    "translation": "这家店为大额订单提供免费配送。",
+    "collocation": "same-day delivery = 当日送达",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "delivery"
+  },
+  {
+    "word": "deploy",
+    "meaning": "部署；调配；投入使用",
+    "aliases": [
+      "部署",
+      "调配",
+      "投入使用",
+      "调动",
+      "布置",
+      "启用",
+      "投入"
+    ],
+    "example": "The company plans to deploy robots in its busiest warehouses.",
+    "translation": "这家公司计划在最繁忙的仓库部署机器人。",
+    "collocation": "deploy robots in warehouses = 在仓库部署机器人",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "deployed"
+  },
+  {
+    "word": "redeploy",
+    "meaning": "重新调配；重新部署",
+    "aliases": [
+      "重新调配",
+      "重新部署",
+      "改派",
+      "重新分配",
+      "调往其他岗位"
+    ],
+    "example": "The hotel plans to redeploy staff to customer support.",
+    "translation": "酒店计划把员工重新调配到客服部门。",
+    "collocation": "redeploy staff to other roles = 把员工调往其他岗位",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "redeploy"
+  },
+  {
+    "word": "demand",
+    "meaning": "需求；要求",
+    "aliases": [
+      "需求",
+      "要求",
+      "需要量",
+      "需求量",
+      "诉求"
+    ],
+    "example": "The firm hired more drivers to meet rising demand.",
+    "translation": "这家公司增聘司机，以满足不断增长的需求。",
+    "collocation": "rising demand for delivery = 不断增长的配送需求",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "demand",
+    "evidenceForms": [
+      "demands"
+    ]
+  },
+  {
+    "word": "distribute",
+    "meaning": "分发；分配；配送",
+    "aliases": [
+      "分发",
+      "分配",
+      "配送",
+      "分派",
+      "发放",
+      "散发"
+    ],
+    "example": "Volunteers distribute food to families every weekend.",
+    "translation": "志愿者每周末向家庭分发食物。",
+    "collocation": "distribute supplies to schools = 向学校分发物资",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "distributes"
+  },
+  {
+    "word": "domestic",
+    "meaning": "国内的；家用的；家庭的",
+    "aliases": [
+      "国内的",
+      "家用的",
+      "家庭的",
+      "本国的",
+      "境内的",
+      "家庭用的",
+      "家用"
+    ],
+    "example": "This machine was designed for domestic use.",
+    "translation": "这台机器是为家用设计的。",
+    "collocation": "designed for domestic use = 为家用而设计",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "domestic"
+  },
+  {
+    "word": "plausible",
+    "meaning": "看似合理的；貌似可信的",
+    "aliases": [
+      "看似合理的",
+      "貌似可信的",
+      "可信的",
+      "说得通的",
+      "似乎有理的"
+    ],
+    "example": "The researchers offered a plausible explanation for the delay.",
+    "translation": "研究人员对延误给出了一个看似合理的解释。",
+    "collocation": "a plausible explanation = 一个听起来合理的解释",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "plausible"
+  },
+  {
+    "word": "safeguard",
+    "meaning": "保障措施；防护措施",
+    "aliases": [
+      "保障措施",
+      "防护措施",
+      "保障",
+      "保护措施",
+      "防护手段"
+    ],
+    "example": "The agreement includes a safeguard against sudden job cuts.",
+    "translation": "该协议包含一项防止突然裁员的保障措施。",
+    "collocation": "safeguards for workers = 保障员工的措施",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "safeguards"
+  },
+  {
+    "word": "subtle",
+    "meaning": "细微的；不易察觉的；微妙的",
+    "aliases": [
+      "细微的",
+      "不易察觉的",
+      "微妙的",
+      "细小的",
+      "不明显的",
+      "精细的"
+    ],
+    "example": "There is a subtle difference between the two designs.",
+    "translation": "这两种设计有一个细微的差别。",
+    "collocation": "a subtle difference = 细微的差别",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "subtler"
+  },
+  {
+    "word": "ultimately",
+    "meaning": "最终；归根结底",
+    "aliases": [
+      "最终",
+      "归根结底",
+      "最后",
+      "到头来",
+      "终究"
+    ],
+    "example": "The decision will ultimately depend on cost.",
+    "translation": "这项决定最终将取决于成本。",
+    "collocation": "ultimately depend on demand = 最终取决于需求",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "ultimately"
+  },
+  {
+    "word": "apart from",
+    "meaning": "除了……之外；除……外还",
+    "aliases": [
+      "除了……之外",
+      "除……外还",
+      "除外",
+      "除此之外",
+      "除去",
+      "另外还",
+      "除了"
+    ],
+    "example": "Apart from the cost, the plan has few drawbacks.",
+    "translation": "除了成本之外，这个计划没什么缺点。",
+    "collocation": "apart from the cost = 除了成本之外",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "apart from"
+  },
+  {
+    "word": "factor in",
+    "meaning": "把……考虑进去；计入",
+    "aliases": [
+      "把……考虑进去",
+      "计入",
+      "纳入考虑",
+      "算上",
+      "考虑"
+    ],
+    "example": "The budget should factor in the cost of repairs.",
+    "translation": "预算应把维修成本考虑进去。",
+    "collocation": "factor in delivery costs = 把配送成本考虑进去",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "factoring"
+  },
+  {
+    "word": "in terms of",
+    "meaning": "就……而言；在……方面",
+    "aliases": [
+      "就……而言",
+      "在……方面",
+      "就",
+      "从…角度看",
+      "关于",
+      "方面"
+    ],
+    "example": "In terms of cost, the first option is better.",
+    "translation": "从成本方面看，第一种方案更好。",
+    "collocation": "in terms of cost = 就成本而言",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "in terms of"
+  },
+  {
+    "word": "so far",
+    "meaning": "到目前为止；迄今",
+    "aliases": [
+      "到目前为止",
+      "迄今",
+      "截至目前",
+      "至今",
+      "到现在为止"
+    ],
+    "example": "The trial has gone well so far.",
+    "translation": "到目前为止，试验进展顺利。",
+    "collocation": "good results so far = 到目前为止结果不错",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "so far"
+  },
+  {
+    "word": "complaint",
+    "meaning": "投诉；抱怨",
+    "aliases": [
+      "投诉",
+      "抱怨",
+      "申诉",
+      "不满",
+      "怨言"
+    ],
+    "example": "A customer made a complaint about the late delivery.",
+    "translation": "一位顾客投诉送货迟到。",
+    "collocation": "make a complaint = 提出投诉",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "complaints"
+  },
+  {
+    "word": "predict",
+    "meaning": "预测；预料",
+    "aliases": [
+      "预测",
+      "预料",
+      "预报",
+      "预言",
+      "预计"
+    ],
+    "example": "The program uses past sales to predict future demand.",
+    "translation": "该程序用过去的销售数据来预测未来需求。",
+    "collocation": "predict future demand = 预测未来需求",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "predicts"
+  },
+  {
+    "word": "ship",
+    "meaning": "运送；发货",
+    "aliases": [
+      "运送",
+      "发货",
+      "发送货物",
+      "装运",
+      "运输"
+    ],
+    "example": "The supplier will ship the equipment next week.",
+    "translation": "供应商下周将发货。",
+    "collocation": "ship goods overseas = 把货物运往海外",
+    "source": "2025年12月第1套·长篇匹配（餐饮自动化）",
+    "priority": "core",
+    "evidenceForm": "shipped"
   }
 ]
