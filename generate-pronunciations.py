@@ -101,7 +101,7 @@ def create_kokoro_renderer(model, voices_path, data):
             samples = session.run(None, {
                 input_name:np.array([[0,*tokens,0]], dtype=np.int64),
                 "style":emma[len(tokens)-1].astype(np.float32),
-                "speed":np.array([0.92 if args.examples else 0.90], dtype=np.float32),
+                "speed":np.array([0.86 if args.examples else 0.84], dtype=np.float32),
             })[0].ravel()
             if not np.isfinite(samples).all():
                 raise ValueError(f"Non-finite waveform for {text!r}")
