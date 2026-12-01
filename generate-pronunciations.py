@@ -45,6 +45,11 @@ if args.word:
 # target pronunciation is synthesized (not the whole example sentence).
 pronunciation = {"conduct": "kəndˈʌkt", "content": ("kˈɑːntɛnt" if args.accent == "en-US" else "kˈɒntɛnt"), "ai": "A I"}
 direct = {"conduct", "content"}
+# Cambridge UK IPA for words that need a fixed pronunciation in both isolated clips and sentences.
+british_reviewed = {
+    "tangible": ("tˈandʒɪbəl", "ˈtændʒəbəl"),
+    "appalling": ("ɐpˈɔːlɪŋ", "əˈpɔːlɪŋ"),
+}
 british_word = args.accent == "en-GB" and not args.examples
 if british_word:
     # Use explicit sounds for words that the British model has stretched or stressed incorrectly.
@@ -58,6 +63,7 @@ if british_word:
         "wealth": "ˈwɛlθ",
         "teach": "tˈiːtʃ",
     }
+    british_overrides.update({word: reviewed for word, (_, reviewed) in british_reviewed.items()})
     pronunciation.update(british_overrides)
     direct.update(british_overrides)
 # The Windows phonemizer cannot always open dictionaries from a Unicode path.
@@ -89,11 +95,14 @@ def create_kokoro_renderer(model, voices_path, data):
                "tʃ":"ʧ", "dʒ":"ʤ", "ɐ":"ə", "r":"ɹ", "ɫ":"l", "ɡ":"ɡ",
                "eə":"ɛː", "ɾ":"T", "ʔ":"t", "o":"ɔ", "\u0329":""}
     pattern = re.compile("|".join(map(re.escape,symbols)))
+    reviewed_phones = {original: reviewed for original, reviewed in british_reviewed.values()}
+    reviewed_pattern = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, reviewed_phones)) + r")(?!\w)")
 
     def render(text, wav, *, phrase_ipa=None):
         sections = [phrase_ipa] if phrase_ipa else ["".join(p) for p in phonemizer.phonemize("en", text)]
         clips = []
         for section in sections:
+            section = reviewed_pattern.sub(lambda match: reviewed_phones[match[0]], section)
             section = pattern.sub(lambda m:symbols[m[0]], section)
             tokens = [vocab[symbol] for symbol in section.strip() if symbol in vocab]
             if not 0 < len(tokens) <= len(british_voice):

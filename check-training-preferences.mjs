@@ -49,7 +49,7 @@ for (const accent of ['en-GB', 'en-US']){
   pronunciation.play('decade', {accent, example});
   const clip = clips.at(-1);
   assert.equal(clip.playbackRate, accent === 'en-US' && !example ? 0.85 : 1);
-  assert.equal(clip.url.search, accent === 'en-GB' ? '?v=6' : '?v=1');
+  assert.equal(clip.url.search, accent === 'en-GB' ? '?v=7' : '?v=1');
   assert.ok(clip.url.pathname.endsWith('/'+(example ? 'example-audio' : 'pronunciation')+'/'+accent+'/decade.mp3'));
  }
 }
