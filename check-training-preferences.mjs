@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {mergeWordDecks,gradeWordRecall,grade,emptyDB,markWordEasy,recordSpotCheck,canSpotCheck,selectPassedWords,reviewDueTime} from './dist/learning-core.mjs';
 import {attachRelations,attachSynonymSenses,harderOptions} from './dist/word-contrasts.mjs';
-import {pronunciationFilename} from './dist/word-pronunciation.mjs';
+import {createWordPronunciation,pronunciationFilename} from './dist/word-pronunciation.mjs';
 import {meaningsByPartOfSpeechHTML} from './dist/feedback-notes.mjs';
 import {planTraining,attachAnswerTiming} from './dist/adaptive-training.mjs';
 import {filterMistakes} from './dist/mistake-filters.mjs';
@@ -33,6 +33,28 @@ for (const accent of ['en-US','en-GB']) {
   for(const path of expected) assert.ok(statSync(new URL(path,folder)).size>1000,accent+'/'+path);
  }
 }
+
+const clips = [];
+globalThis.window = {
+ addEventListener() {},
+ Audio: class {
+  constructor(src) { this.url = new URL(src); clips.push(this); }
+  play() { return Promise.resolve(); }
+  pause() {}
+ }
+};
+const pronunciation = createWordPronunciation();
+for (const accent of ['en-GB', 'en-US']){
+ for (const example of [undefined, 'A decade passed.']){
+  pronunciation.play('decade', {accent, example});
+  const clip = clips.at(-1);
+  assert.equal(clip.playbackRate, accent === 'en-US' && !example ? 0.85 : 1);
+  assert.equal(clip.url.search, accent === 'en-GB' ? '?v=4' : '?v=1');
+  assert.ok(clip.url.pathname.endsWith('/'+(example ? 'example-audio' : 'pronunciation')+'/'+accent+'/decade.mp3'));
+ }
+}
+pronunciation.stop();
+delete globalThis.window;
 
 const glosses = read('word-pos-glosses');
 const store=deck.find(word=>word.word==='store');

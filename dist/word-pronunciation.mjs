@@ -1,6 +1,6 @@
 import {readSoundSettings} from './answer-sounds.mjs?v=34';
 
-const SLOW_PLAYBACK_RATE = 0.85;
+const AMERICAN_WORD_PLAYBACK_RATE = 0.85;
 
 export function pronunciationFilename(word) {
   return word.replace(/[ ']/g, '_') + '.mp3';
@@ -24,7 +24,8 @@ export function createWordPronunciation() {
     const {pronunciationVolume:volume, accent:defaultAccent} = readSoundSettings();
     const explicitAccent=voiceAccent==="en-GB"||voiceAccent==="en-US";
     const accent=explicitAccent?voiceAccent:defaultAccent;
-    const playbackRate = !example || accent === 'en-GB' ? SLOW_PLAYBACK_RATE : 1;
+    // The bundled British voice is already synthesized at the practice pace.
+    const playbackRate = accent === 'en-US' && !example ? AMERICAN_WORD_PLAYBACK_RATE : 1;
     if (!volume) { onMuted(); return; }
     const request = active = {accent,explicitAccent};
     function end() {
@@ -45,7 +46,7 @@ export function createWordPronunciation() {
       try {
         const utterance = request.utterance = new window.SpeechSynthesisUtterance(example || word);
         utterance.lang = accent;
-        utterance.rate = 0.8 * playbackRate;
+        utterance.rate = accent === 'en-GB' ? 0.85 : 0.8 * playbackRate;
         utterance.volume = readSoundSettings().pronunciationVolume * 0.82;
         const english = (synth.getVoices?.() || []).filter(voice => /^en\b/i.test(voice.lang));
         const matches = voice => voice.lang.replace('_', '-').toLowerCase() === accent.toLowerCase();
@@ -60,7 +61,7 @@ export function createWordPronunciation() {
     }
     try {
       const directory=example?'./example-audio/':'./pronunciation/';
-      const revision = !example && accent === 'en-GB' ? '?v=3' : '?v=1';
+      const revision = accent === 'en-GB' ? '?v=4' : '?v=1';
       const url = new URL(directory + accent + '/' + encodeURIComponent(pronunciationFilename(word)) + revision, import.meta.url);
       // Only one short clip is fetched per play: a desktop browser need not have a voice installed.
       const clip = request.clip = new window.Audio(url.href);
