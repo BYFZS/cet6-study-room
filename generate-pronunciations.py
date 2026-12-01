@@ -18,7 +18,7 @@ parser.add_argument("--examples", action="store_true", help="Generate the full e
 parser.add_argument("--options", action="store_true", help="Generate audio for extra distractors.")
 parser.add_argument("--word", action="append", help="Generate only the given term; repeat for multiple terms.")
 parser.add_argument("--output-dir", type=Path, help="Write candidate clips to a separate folder.")
-parser.add_argument("--kokoro-voices", type=Path, help="Use Kokoro's British bf_emma voice pack with an ONNX model and adjacent config.json.")
+parser.add_argument("--kokoro-voices", type=Path, help="Use Kokoro's British bf_isabella voice pack with an ONNX model and adjacent config.json.")
 args = parser.parse_args()
 if args.kokoro_voices and args.accent != "en-GB":
     parser.error("--kokoro-voices requires en-GB")
@@ -73,7 +73,7 @@ def create_kokoro_renderer(model, voices_path, data):
 
     vocab = json.loads(model.with_name("config.json").read_text(encoding="utf-8"))["vocab"]
     with np.load(voices_path, allow_pickle=False) as voices:
-        emma = voices["bf_emma"]
+        british_voice = voices["bf_isabella"]
     options = ort.SessionOptions()
     options.intra_op_num_threads = 3
     session = ort.InferenceSession(str(model), sess_options=options, providers=["CPUExecutionProvider"])
@@ -96,12 +96,12 @@ def create_kokoro_renderer(model, voices_path, data):
         for section in sections:
             section = pattern.sub(lambda m:symbols[m[0]], section)
             tokens = [vocab[symbol] for symbol in section.strip() if symbol in vocab]
-            if not 0 < len(tokens) <= len(emma):
+            if not 0 < len(tokens) <= len(british_voice):
                 raise ValueError(f"Invalid phoneme count for {text!r}: {len(tokens)}")
             samples = session.run(None, {
                 input_name:np.array([[0,*tokens,0]], dtype=np.int64),
-                "style":emma[len(tokens)-1].astype(np.float32),
-                "speed":np.array([0.86 if args.examples else 0.84], dtype=np.float32),
+                "style":british_voice[len(tokens)-1].astype(np.float32),
+                "speed":np.array([0.86 if args.examples else 0.99], dtype=np.float32),
             })[0].ravel()
             if not np.isfinite(samples).all():
                 raise ValueError(f"Non-finite waveform for {text!r}")
