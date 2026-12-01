@@ -1,6 +1,15 @@
 import {DAY} from './learning-core.mjs?v=6';
 import {STUDY_ACTIVITY} from './study-activity.mjs?v=42';
 
+export const STUDY_MODULES = Object.freeze({
+  vocabulary: '词汇',
+  listening: '听力',
+  reading: '阅读',
+  writing: '写作',
+  translation: '翻译',
+  exam: '模拟考试'
+});
+
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const MAX_ANSWER_MS = 3 * MINUTE;
@@ -43,9 +52,13 @@ function answerInterval(log) {
 
 function summarizeTime(ranges, dayStart) {
   const hourlyMs = Array(24).fill(0);
+  const moduleMs = Object.fromEntries(Object.keys(STUDY_MODULES).map(module => [module, 0]));
   let coveredThrough = dayStart;
-  for (const [start, end] of ranges.sort((a, b) => a[0] - b[0])) {
+  // Keep the first timed activity when intervals overlap so the modules add up to the daily total.
+  for (const [start, end, module] of ranges.sort((a, b) =>
+    a[0] - b[0] || a[3] - b[3] || b[1] - a[1] || a[2].localeCompare(b[2]))) {
     let cursor = Math.max(start, coveredThrough);
+    moduleMs[module] += Math.max(0, end - cursor);
     while (cursor < end) {
       const hour = Math.floor((cursor - dayStart) / HOUR);
       const boundary = Math.min(end, dayStart + (hour + 1) * HOUR);
@@ -54,7 +67,7 @@ function summarizeTime(ranges, dayStart) {
     }
     coveredThrough = Math.max(coveredThrough, end);
   }
-  return {hourlyMs, milliseconds: hourlyMs.reduce((total, amount) => total + amount, 0)};
+  return {hourlyMs, moduleMs, milliseconds: hourlyMs.reduce((total, amount) => total + amount, 0)};
 }
 
 export function summarizeStudy(logs, now = Date.now(), rounds = []) {
@@ -66,11 +79,12 @@ export function summarizeStudy(logs, now = Date.now(), rounds = []) {
     return days.get(key);
   };
 
-  const addRange = (start, end) => {
+  const addRange = (start, end, module) => {
+    const startedAt = start;
     while (start < end) {
       const key = localStudyDay(start);
       const segmentEnd = Math.min(end, midnight(key) + DAY);
-      day(key).ranges.push([start, segmentEnd]);
+      day(key).ranges.push([start, segmentEnd, module, startedAt]);
       start = segmentEnd;
     }
   };
@@ -78,8 +92,9 @@ export function summarizeStudy(logs, now = Date.now(), rounds = []) {
   for (const item of rounds) {
     if (item?.mode !== STUDY_ACTIVITY) continue;
     const {start, at: end} = item;
+    const module = Object.hasOwn(STUDY_MODULES, item.module) ? item.module : "vocabulary";
     if (Number.isFinite(start) && Number.isFinite(end) && start > 0 && end > start
-      && end <= now && end - start <= DAY) addRange(start, end);
+      && end <= now && end - start <= DAY) addRange(start, end, module);
   }
 
   for (const log of logs) {
@@ -93,7 +108,7 @@ export function summarizeStudy(logs, now = Date.now(), rounds = []) {
     entry.attempts++;
 
     const interval = answerInterval(log);
-    if (interval) addRange(...interval);
+    if (interval) addRange(...interval, "vocabulary");
 
     if (log.correct || log.relatedAnswer) continue;
     if (!wrong.has(log.word)) wrong.set(log.word, {word: log.word, count: 0, spelling: 0, days: new Set(), latest: 0});
@@ -115,22 +130,6 @@ export function summarizeStudy(logs, now = Date.now(), rounds = []) {
   const repeated = [...wrong.values()].filter(item => item.count >= MIN_REPEATED_ERRORS)
     .sort((a, b) => b.count - a.count || b.latest - a.latest || a.word.localeCompare(b.word));
   return {daily, repeated};
-}
-
-export function heatLevel(practiced) {
-  if (practiced >= 150) return 5;
-  if (practiced >= 80) return 4;
-  if (practiced >= 40) return 3;
-  if (practiced >= 10) return 2;
-  return practiced > 0 ? 1 : 0;
-}
-
-export function studyTimeHeatLevel(milliseconds) {
-  if (milliseconds >= 30 * MINUTE) return 5;
-  if (milliseconds >= 15 * MINUTE) return 4;
-  if (milliseconds >= 5 * MINUTE) return 3;
-  if (milliseconds >= MINUTE) return 2;
-  return milliseconds > 0 ? 1 : 0;
 }
 
 export function formatStudyTime(milliseconds) {

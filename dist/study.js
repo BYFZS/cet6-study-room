@@ -5,8 +5,8 @@ import {BASE_KEY,LEARN_KEY,DAY,dayKey,gradeBaseline,emptyDB,newMemory,syncBaseli
 import {migrateThree,passedToday,weakThree,selectThreeWords,mergeWordDecks,selectPassedWords,previouslyPassed,markWordEasy,reviewDueTime,REVIEW_INTERVALS,EASY_REVIEW_DAYS} from './learning-core.mjs?v=32';
 import {initThreeUI,reconcilePausedCard} from './three-round-ui.mjs?v=59';
 import {setupSyncUI} from './sync-ui.mjs?v=30';
-import {summarizeStudy} from './study-analytics.mjs?v=43';
-import {setupStudyStats} from './study-stats-ui.mjs?v=44';
+import {summarizeStudy} from './study-analytics.mjs?v=44';
+import {setupStudyStats} from './study-stats-ui.mjs?v=45';
 import {setupContextQuiz} from './context-quiz-ui.mjs?v=45';
 import {STUDY_ACTIVITY, PRACTICE_ACTIVITY_PREFIX, mergePendingPracticeActivity, trackStudyActivity} from './study-activity.mjs?v=43';
 import {createWordPronunciation} from './word-pronunciation.mjs?v=50';

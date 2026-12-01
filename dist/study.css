@@ -23,7 +23,7 @@
 
 .analyticsTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .analyticsTop h2{margin:0;font-size:19px}
-.analyticsMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.analyticsMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
 .analyticsMetrics div{background:#f1f4eb;border:1px solid #d9e4cd;border-radius:8px;padding:12px}
 .analyticsMetrics dt{font-size:13px;color:#4b6355}
 .analyticsMetrics dd{margin:5px 0 0;font-size:clamp(16px,3vw,24px);font-weight:700}
@@ -36,19 +36,21 @@
 .heatFuture{padding-top:12px;color:#687a70}
 .heatCount{font-size:12px;font-weight:600}
 .heatCell[aria-pressed=true]{outline:2px solid #173e32;outline-offset:1px;position:relative}
-.analyticsHeat .heatCell,.analyticsHours .hourHeatCell,.heatLegend [class^="heat"] {
-  background:var(--heat-fill);color:var(--heat-ink,#182c32);
-}
-.heat0{--heat-fill:#f0f2f3;--heat-ink:#4a5960}
-.heat1{--heat-fill:#d3e8f6}
-.heat2{--heat-fill:#a8ddcf}
-.heat3{--heat-fill:#61c39f}
-.heat4{--heat-fill:#267d61;--heat-ink:#fff}
-.heat5{--heat-fill:#154c3d;--heat-ink:#fff}
-:is(.heatCell,.hourHeatCell,.heatLegend span).heat0{border:1px dashed #889ba2}
-.heatLegend{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:14px;font-size:12px}
-.heatLegend span{padding:3px 6px;border:1px solid transparent;border-radius:4px}
-.heatCell.heat5,.hourHeatCell.heat5,.heatLegend .heat5{font-weight:750}
+.analyticsHeat .heatCell,.analyticsHours .hourHeatCell{background:var(--heat-fill);color:var(--heat-ink)}
+:is(.heatCell,.hourHeatCell).heatActive{border-color:#537e73;border-color:color-mix(in srgb,var(--heat-ink) 25%,var(--heat-fill))}
+:is(.heatCell,.hourHeatCell).heatZero{--heat-fill:#f0f3f0;--heat-ink:#4a6158;border:1px dashed #81978c}
+.heatOptions{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:8px 0 0}
+.heatOptions p{margin:0}
+.heatOptions label{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.heatOptions select{width:auto;min-height:36px;padding:4px 9px;font:inherit}
+.heatLegend{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px}
+.heatSpectrum{display:block;width:min(200px,55%);height:10px;border-radius:999px;border:1px solid #5c8073}
+.heatCell .heatCount{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.studyModuleTitle{font-size:14px;margin:18px 0 8px}
+.studyModuleTimes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 16px;margin:0 0 12px}
+.studyModuleTimes div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.studyModuleTimes dt,.studyModuleTimes dd{font-size:13px;margin:0}
+.studyModuleTimes dd{font-weight:600;font-variant-numeric:tabular-nums}
 .analyticsHours{margin-top:16px}
 .analyticsHours h2{margin:0;font-size:19px}
 .hourHeatGrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:0;margin:14px 0 0;list-style:none}
@@ -60,7 +62,7 @@
 #studyRepeated{margin-top:14px}
 #repeatInfo{margin-bottom:12px}
 .repeatCount{font-weight:600;color:#8b492f}
-@media(max-width:520px){.analyticsMetrics{gap:6px}.analyticsMetrics div{padding:8px 7px}.heatGrid{gap:4px}.heatCell,.heatFuture{min-height:42px}}
+@media(max-width:520px){.analyticsMetrics,.studyModuleTimes{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.analyticsMetrics div{padding:8px 7px}.heatGrid{gap:4px}.heatCell,.heatFuture{min-height:42px}}
 
 .homeTraining,.quizHome{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
 .homeTraining h2,.quizHome h2{margin:0 0 5px}

@@ -1,6 +1,7 @@
 import {mergePendingPracticeActivity, PRACTICE_ACTIVITY_PREFIX} from './dist/study-activity.mjs';
 import assert from 'node:assert/strict';
-import {calendarDays, formatStudyTime, heatLevel, shiftMonth, studyTimeHeatLevel, summarizeStudy} from './dist/study-analytics.mjs';
+import {calendarDays, formatStudyTime, shiftMonth, STUDY_MODULES, summarizeStudy} from './dist/study-analytics.mjs';
+import {studyHeatColors} from './dist/study-stats-ui.mjs';
 
 const time = (day, clock) => Date.parse(`2026-11-${day}T${clock}+08:00`);
 const log = (word, day, clock, options = {}) => ({
@@ -20,11 +21,12 @@ const logs = [
 ];
 const {daily, repeated} = summarizeStudy(logs, time(18, '20:00:00'));
 const expectedHours = entries => Object.assign(Array(24).fill(0), entries);
+const expectedModules = entries => ({...Object.fromEntries(Object.keys(STUDY_MODULES).map(key => [key,0])), ...entries});
 assert.deepEqual(daily.get('2026-11-17'), {
-  newWords: 1, reviewed: 0, practiced: 1, attempts: 1, milliseconds: 5000, hourlyMs: expectedHours({23:5000})
+  newWords: 1, reviewed: 0, practiced: 1, attempts: 1, milliseconds: 5000, moduleMs:expectedModules({vocabulary:5000}), hourlyMs: expectedHours({23:5000})
 });
 assert.deepEqual(daily.get('2026-11-18'), {
-  newWords: 4, reviewed: 1, practiced: 5, attempts: 7, milliseconds: 225000, hourlyMs: expectedHours({0:5000,8:220000})
+  newWords: 4, reviewed: 1, practiced: 5, attempts: 7, milliseconds: 225000, moduleMs:expectedModules({vocabulary:225000}), hourlyMs: expectedHours({0:5000,8:220000})
 });
 assert.equal(daily.has('2026-11-19'), false);
 const acrossHour = summarizeStudy([
@@ -33,7 +35,6 @@ const acrossHour = summarizeStudy([
 ], time(18, '20:00:00')).daily.get('2026-11-18');
 assert.equal(acrossHour.milliseconds, 45000);
 assert.deepEqual(acrossHour.hourlyMs, expectedHours({12:20000,13:25000}));
-assert.deepEqual([0, 1, 60000, 300000, 900000, 1800000].map(studyTimeHeatLevel), [0, 1, 2, 3, 4, 5]);
 assert.equal(repeated.length, 1);
 assert.equal(repeated[0].word, 'avoid');
 assert.equal(repeated[0].count, 3);
@@ -48,7 +49,6 @@ assert.equal(summarizeStudy([log('lack', 17, '09:00:00')]).daily.get('2026-11-17
 assert.equal(shiftMonth('2026-01', -1), '2025-12');
 assert.equal(calendarDays('2028-02').filter(Boolean).length, 29);
 assert.equal(calendarDays('2026-11')[6], '2026-11-01');
-assert.deepEqual([0, 1, 9, 10, 39, 40, 79, 80, 149, 150].map(heatLevel), [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]);
 assert.equal(formatStudyTime(225000), '3 分 45 秒');
 const logged = summarizeStudy([
   log('avoid', 18, '08:00:30', {timing: timed(30000)}),
@@ -85,4 +85,24 @@ const practiceDay = summarizeStudy([], time(19, '09:06:00'), rounds).daily.get('
 assert.equal(practiceDay.practiced, 0);
 assert.equal(practiceDay.milliseconds, 300000);
 assert.deepEqual(practiceDay.hourlyMs, expectedHours({9:300000}));
-console.log('PASS: additional practice modules, historical counts, daily word deduplication, overlapping and cross-midnight timing, and repeated errors.');
+assert.deepEqual(practiceDay.moduleMs, expectedModules({listening:60000, reading:60000, writing:60000, translation:60000, exam:60000}));
+const overlap = summarizeStudy([], time(19,'10:00:00'), [
+  {mode:'study-activity', module:'reading', start:time(18,'23:59:00'), at:time(19,'00:02:00')},
+  {mode:'study-activity', module:'listening', start:time(19,'00:00:00'), at:time(19,'00:03:00')}
+]).daily;
+assert.equal(overlap.get('2026-11-18').moduleMs.reading, 60000);
+assert.deepEqual(overlap.get('2026-11-19').moduleMs, expectedModules({reading:120000,listening:60000}));
+assert.equal(overlap.get('2026-11-19').milliseconds, 180000);
+
+const monthColors=studyHeatColors([0,23,22,23,225,410]);
+assert.equal(monthColors.size,4);
+assert.equal(monthColors.has(0),false);
+assert.notEqual(monthColors.get(22).fill,monthColors.get(23).fill);
+const sumColor=({fill})=>fill.match(/\d+/g).map(Number).reduce((a,b)=>a+b,0);
+const dense=studyHeatColors(Array.from({length:31},(_,i)=>i+1));
+const values=[...dense.values()];
+assert.equal(new Set(values.map(color=>color.fill)).size,31);
+assert.ok(values.every((color,i)=>i===0||sumColor(color)<sumColor(values[i-1])));
+assert.equal(values[0].ink,'#000');
+assert.equal(values.at(-1).ink,'#fff');
+console.log('PASS: continuous heat colours, practice time by module, historical counts, overlapping and cross-midnight timing, and repeated errors.');
